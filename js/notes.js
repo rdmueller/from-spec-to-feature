@@ -584,12 +584,12 @@ export const NOTES = {
     cut: 'Only the two numbers, nine and fifteen.',
   }),
   close: n(2.5, 2.5, {
-    say: ['Beantworte die Frage vom Anfang: das Framework vielleicht, die Spec nicht.', 'Drei Dinge für Montag, drei Atempausen.', 'Der Dank vom Anfang kommt zurück: „Diesmal wirklich.“ Der letzte Klick gehört der Maschine.', 'Adresse stehen lassen, dann Fragen.'],
+    say: ['Beantworte die Frage vom Anfang: das Framework vielleicht, die Spec nicht.', 'Drei Dinge für Montag, drei Atempausen.', 'Der Dank vom Anfang kommt zurück: „Diesmal wirklich.“ Der letzte Klick gehört der Maschine.', 'QR-Code und Adresse stehen lassen, dann Fragen. Der Code führt zur Seite „Zum Mitnehmen“, ganz oben steht der Button TalkItOver. Das ist dein eigener: Er übergibt den Vortrag an Claude oder ChatGPT, und du betreibst nichts dafür.'],
     eg: 'Für Montag: Frag dein Modell, was es mit drei Namen aus deinem Team verbindet. Dauert fünf Minuten.',
     ask: 'Welchen Namen probiert ihr als Erstes?',
     cut: 'Nichts kürzen. Lieber vorher eine Vertiefung streichen.',
   }, {
-    say: ['Answer the question from the opening: the framework, maybe. The spec is not.', 'Three things for Monday, three breaths.', 'The thanks from the opening come back: “This time for real.” The last click belongs to the machine.', 'Leave the address up, then questions.'],
+    say: ['Answer the question from the opening: the framework, maybe. The spec is not.', 'Three things for Monday, three breaths.', 'The thanks from the opening come back: “This time for real.” The last click belongs to the machine.', 'Leave the QR code and the address up, then questions. The code leads to the page To take home, with the button TalkItOver at the top. It is your own: it hands the talk to Claude or ChatGPT, and you run nothing for it.'],
     eg: 'For Monday: ask your model what it associates with three names from your team. It takes five minutes.',
     ask: 'Which name will you try first?',
     cut: 'Cut nothing here. Rather drop a deep dive before it.',

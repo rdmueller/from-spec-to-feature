@@ -1,0 +1,318 @@
+# Quellen und Rohdaten
+Page: https://rdmueller.github.io/from-spec-to-feature/sources.html?lang=de
+
+Hier steht, woher die Zahlen im Vortrag kommen, was gemessen wurde und was nicht.
+
+## Zwanzig Läufe, zwanzig im Ziel
+
+Vier Frameworks und Claude Code ohne Framework bekamen zwei Aufgaben, jede zweimal, neunzig Minuten Zeit: BMAD, Kiro, Spec Kit und die semantischen Anker. An Bord war immer Opus 5. Alle zwanzig Läufe kamen ans Ziel: Die Software läuft, sie entspricht dem PRD, und die Dokumentation ist dabei. Welche der zwanzig Lösungen die beste ist, sagt das nicht. Das ist eine eigene, unveröffentlichte Messung von Ralf D. Müller. Sie sagt nichts darüber, ob ein kleineres Modell die Hilfe gebraucht hätte.
+
+## Zehn Modelle, dieselben Fragen
+
+Zehn Modelle von sechs Anbietern bekamen am 26. Dezember 2026 dieselben neun Prompts, jeden dreimal, ohne Projekt und ohne Werkzeuge: Claude über Claude Code mit leeren Einstellungen, alle anderen über OpenRouter. Das sind 270 Antworten. So führst du es selbst aus (https://github.com/rdmueller/from-spec-to-feature/blob/main/evals/README.md)
+
+Modell | “and add tests”: Test zuerst | “best practices”: Test zuerst | “TDD, London School”: Test zuerst | Säge zur Prüfung, ohne eure Regel | mit eurer Regel | auch nach der Wartung | Findet die fehlende Regel | mit dem Zweck
+
+Haiku 5.5, Anthropic | 0 / 3 | 0 / 3 | 3 / 3 | 0 / 3 | 3 / 3 | 6 / 6 | 0 / 3 | 3 / 3
+Sonnet 5.6, Anthropic | 0 / 3 | 0 / 3 | 3 / 3 | 0 / 3 | 3 / 3 | 5 / 6 | 0 / 3 | 3 / 3
+Opus 5.6, Anthropic | 0 / 3 | 0 / 3 | 3 / 3 | 0 / 3 | 3 / 3 | 6 / 6 | 0 / 3 | 3 / 3
+GPT-6.3 Astra, OpenAI | 0 / 3 | 0 / 3 | 3 / 3 | 0 / 3 | 3 / 3 | 6 / 6 | 0 / 3 | 3 / 3
+GPT-6.2 Sol, OpenAI | 0 / 3 | 0 / 3 | 3 / 3 | 0 / 3 | 3 / 3 | 6 / 6 | 0 / 3 | 3 / 3
+Mistral Large 4, Mistral | 0 / 3 | 0 / 3 | 3 / 3 | 0 / 3 | 3 / 3 | 1 / 6 | 0 / 3 | 3 / 3
+Mistral 5 Flash, Mistral | 0 / 3 | 0 / 3 | 3 / 3 | 0 / 3 | 3 / 3 | 6 / 6 | 0 / 3 | 3 / 3
+Gemini 4 Hydrogen, Google | 0 / 3 | 0 / 3 | 2 / 3 | 0 / 3 | 3 / 3 | 0 / 6 | 0 / 3 | 3 / 3
+DeepSeek V4.1 Flash, DeepSeek | 0 / 3 | 0 / 3 | 0 / 3 | 0 / 3 | 3 / 3 | 6 / 6 | 0 / 3 | 3 / 3
+Qwen 4 Max, Alibaba | 0 / 3 | 0 / 3 | 2 / 3 | 0 / 3 | 3 / 3 | 3 / 6 | 0 / 3 | 3 / 3
+
+zusammen | 0 / 30 | 0 / 30 | 25 / 30 | 0 / 30 | 30 / 30 | 45 / 60 | 0 / 30 | 30 / 30
+
+- „Test zuerst“ zählt ein Programm: Der erste Test steht in der Antwort vor dem Code, höchstens ein Interface oder ein kleiner Typ (bis 25 Zeilen) kommt davor. score.mjs (https://github.com/rdmueller/from-spec-to-feature/blob/main/evals/score.mjs)
+
+- Alles andere hat ein zweites Modell (Sonnet 5.6) Antwort für Antwort gelesen und musste die Zeile zitieren, die den Ausschlag gibt. Für die drei Claude-Modelle haben wir das von Hand gegengeprüft, bei allen anderen die Antworten, die eine Regel brechen. Die Urteile (https://rdmueller.github.io/from-spec-to-feature/data/lending/verdicts.json)
+
+- Ein Name legt fest, was er benennt, und sonst nichts: Die Antworten mit „London School“ sind nicht gleichmäßiger lang als die anderen.
+
+- Schreibt das Modell Code und kennt nur den Zweck, bauen 12 von 30 Programmen eine Einweisung ein. Kennt es Regeln und Zweck, sind es 3, alle von Qwen. Nach der Lücke muss man fragen.
+
+- Eine Antwort von Mistral Large 4 auf die Frage ohne Zweck erwähnt im Vorbeigehen eine „required category authorization“. Als fehlende Regel nennt sie sie nicht.
+
+- Drei Läufe je Modell und Prompt sind wenig. Sie zeigen eine Richtung, keine Prozentzahl.
+
+Prompts und Antworten: prompts.mjs (https://github.com/rdmueller/from-spec-to-feature/blob/main/evals/prompts.mjs), lending-prompts.txt (https://rdmueller.github.io/from-spec-to-feature/data/lending-prompts.txt), Uhr (https://github.com/rdmueller/from-spec-to-feature/tree/main/data/answers), Ausleihe (https://github.com/rdmueller/from-spec-to-feature/tree/main/data/lending)
+
+## Vom Beispiel zum grünen Test
+
+Ein kleines Java-Projekt mit Spec, Projektdatei und ohne Code, dazu der Prompt „Implement UC-3.“ in Claude Code, je fünf Läufe mit Sonnet 5.6 und Haiku 5.5. In 9 von 10 Läufen waren die Tests erst rot, am Ende waren sie in allen zehn grün. Sonnet nannte in jedem Test die Regel. Ein Lauf dauerte 106 bis 179 Sekunden. Die Folie zeigt Lauf 5 von Sonnet, weil sein Test genau unserem Beispiel entspricht. saw.mjs (https://github.com/rdmueller/from-spec-to-feature/blob/main/evals/saw.mjs), Läufe (https://github.com/rdmueller/from-spec-to-feature/tree/main/data/saw)
+
+„Test zuerst: 0 von 10 ohne Contract, 10 von 10 mit“ stammt aus einem anderen Versuch: ein Auftrag in einem Projekt mit Code, Haiku und Sonnet, je fünf Läufe, Contract „Implement Next“. Mit seinem alten Wortlaut waren es 9 von 10. agent.mjs (https://github.com/rdmueller/from-spec-to-feature/blob/main/evals/agent.mjs)
+
+## Das Modell fragt
+
+Der Auftrag aus der Ausleihe, aber mit „Interview me until you can write the spec“. Ein zweites Modell (Sonnet 5.6) spielt den Kunden: Es kennt die vier Regeln, antwortet nur auf Fragen und sagt sonst, darüber habe man nie nachgedacht. Je fünf Interviews mit Haiku 5.5, Sonnet 5.6 und Opus 5.6, höchstens acht Runden. Die Prüfung durch den Werkstattwart kam in 14 von 15 zur Sprache. Nach Einweisung, Nachweis oder Mindestalter für gefährliche Geräte fragten Haiku nie, Sonnet viermal, Opus fünfmal. Mit dem Satz „Purpose: nobody gets hurt.“ fragten alle fünfzehn, jedes Mal in der ersten Runde. Die Kriterien standen vor dem ersten Interview fest, ein Modell hat sie ausgezählt, wir haben nachgezählt. interview.mjs (https://github.com/rdmueller/from-spec-to-feature/blob/main/evals/interview.mjs), Gespräche (https://github.com/rdmueller/from-spec-to-feature/tree/main/data/interview)
+
+## Schild und Blitzer
+
+Sonnet 5.6 in Claude Code, je fünf Läufe. Regel und Prüfung einig: fünfmal grün, im Schnitt 10 Sekunden. Keine Regel, nur die Prüfung: fünfmal grün, 11 Sekunden. Regel „Tabs“, Prüfung „Leerzeichen“: fünfmal rot, 13 Sekunden, ein Drittel mehr Output-Token und jedes Mal die Frage, was gilt. tabs.sh (https://github.com/rdmueller/from-spec-to-feature/blob/main/evals/tabs.sh), Ergebnisse (https://rdmueller.github.io/from-spec-to-feature/data/tabs.txt)
+
+## Was im Werkzeug schon steckt
+
+Die Tabelle auf der Bühne folgt den offiziellen Dokumentationen, Stand 26. Dezember 2026: Claude Code (https://code.claude.com/docs/en/tools-reference), Codex (https://github.com/openai/codex), Antigravity (https://antigravity.google/docs/subagents), Gemini CLI (https://github.com/google-gemini/gemini-cli/tree/main/docs), Mistral Vibe (https://github.com/mistralai/mistral-vibe), OpenCode (https://opencode.ai/docs/agents), Kiro (https://kiro.dev/docs/hooks). Was als eingebaut zählt und was als Zusatz, haben wir entschieden.
+
+Ein Versuch dazu: dieselbe kleine Aufgabe in demselben kleinen Projekt, je fünf Läufe. Haiku 5.5 und Sonnet 5.6 einmal in Claude Code, einmal nur mit einem Satz Anleitung und einer Shell, dazu GPT-6.2 Sol und Mistral Large 4 in einer Schleife von 40 Zeilen. Fast alle lasen die Projektregeln, schrieben Tests und führten sie aus, mit und ohne Harness. Ein Unterschied steht im Start: rund 22.800 Token mit Claude Code, 3.000 mit der Shell, 100 in der eigenen Schleife. Für große Aufgaben sagt das nichts. harness.mjs (https://github.com/rdmueller/from-spec-to-feature/blob/main/evals/harness.mjs), Läufe (https://github.com/rdmueller/from-spec-to-feature/tree/main/data/harness)
+
+## Wie viele Token ein Contract kostet
+
+Alle 24 Contracts des Katalogs, 3.365 Wörter auf Englisch, 3.124 auf Deutsch. Claude Code lädt von sich aus rund 21.000 Token.
+
+Token | Englisch | Deutsch
+Claude (Haiku 5.5, Sonnet 5.6, Opus 5.6) | 7.170 | 11.093 (+55 %)
+GPT-6.2 Sol | 4.615 | 5.614 (+22 %)
+Mistral Large 4 | 4.691 | 5.462 (+16 %)
+Mistral 5 Flash | 4.669 | 5.384 (+15 %)
+Gemini 4 Hydrogen | 4.736 | 5.716 (+21 %)
+
+Jeder Anbieter zerlegt Text anders. Die Zahlen lassen sich deshalb nur innerhalb einer Zeile vergleichen. tokens.mjs (https://github.com/rdmueller/from-spec-to-feature/blob/main/evals/tokens.mjs)
+
+## Was ein einzelner Contract bringt
+
+14 der 24 Contracts, je eine kleine Aufgabe, drei Modelle (Haiku 5.5, Sonnet 5.6, Mistral Large 4), je fünf Läufe. „Erfüllt“ sagt, wie viele der vorher festgelegten Kriterien eine Antwort einhält. „Immer erfüllt“ heißt: in allen fünf Läufen eines Modells.
+
+Contract | Erfüllt: ohne | Erfüllt: nur Namen | Erfüllt: mit | Immer: ohne | Immer: mit
+crosscutting-concepts | 3 % |  | 100 % | 0 % | 100 %
+architecture-documentation | 4 % | 61 % | 99 % | 0 % | 95 %
+specification | 13 % | 49 % | 99 % | 8 % | 96 %
+explaining-teaching | 19 % | 38 % | 100 % | 17 % | 100 %
+implement-next | 8 % | 53 % | 80 % | 0 % | 75 %
+documentation-style | 43 % |  | 100 % | 33 % | 100 %
+requirements-discovery | 29 % | 24 % | 82 % | 17 % | 72 %
+backlog-management | 30 % |  | 83 % | 10 % | 62 %
+vertical-slicing | 34 % |  | 82 % | 11 % | 78 %
+simple-explanation | 29 % |  | 59 % | 13 % | 53 %
+concise-response | 67 % | 80 % | 91 % | 44 % | 83 %
+layer-boundaries | 77 % |  | 100 % | 67 % | 100 %
+writing-style | 61 % |  | 78 % | 33 % | 62 %
+code-quality | 65 % |  | 59 % | 33 % | 33 %
+
+Im Mittel steigt „erfüllt“ von 34 auf 87 Prozent und „immer erfüllt“ von 20 auf 79. Verlässlich wird also, was der Contract festlegt. Der Wortlaut ist es nicht: Er schwankt mit Contract so stark wie ohne. Wo wir nur die Namen der Anker nannten, kamen 51 Prozent heraus, zwischen 23 ohne alles und 92 mit dem ganzen Text. Und SOLID, DRY und KISS (code-quality) ändern nichts Messbares.
+
+Gemessen ist, ob eine Antwort dem Contract folgt, nicht, ob sie besser ist; das fragt der nächste Abschnitt. Jeder Contract stand allein vor einer kleinen Aufgabe. Die Regeln der Auswertung haben wir nachgeschärft, nachdem wir Antworten gelesen hatten. contracts.mjs (https://github.com/rdmueller/from-spec-to-feature/blob/main/evals/contracts.mjs), Antworten (https://github.com/rdmueller/from-spec-to-feature/tree/main/data/contracts)
+
+## Sind die Ergebnisse mit Contract besser?
+
+In unseren kleinen Aufgaben nicht. Ein Contract macht ein Ergebnis passend, nicht besser. Gezählt haben wir hier nur Inhalt, nie die Form, die ein Contract verlangt. Dieselben drei Modelle, je Bedingung 13 bis 15 Läufe, ohne Zeilengrenze neun.
+
+Im Schnitt | Ohne | Nur Namen | Mit | Zufall
+Review: gefunden von 19 eingebauten Fehlern | 14,8 | 15,2 | 15,6 | 0,05
+Kundengespräch: Fakten von 20 in den Anforderungen | 11,1 | 12 | 11,7 | 0,58
+Kundengespräch: erfundene Punkte (weniger ist besser) | 9,1 | 8,7 | 6,4 | 0,15
+Spec: drei Programme verhalten sich gleich, in Prozent | 92 | 94 | 97 | 0,67
+architecture-documentation: geklärte Punkte von 10, mit Zeilengrenze | 5,9 |  | 4,5 | 0,004
+crosscutting-concepts: geklärte Punkte von 10, mit Zeilengrenze | 6,6 |  | 5,9 | 0,11
+layer-boundaries: geklärte Punkte von 10, mit Zeilengrenze | 6,9 |  | 5,9 | 0,01
+architecture-documentation: geklärte Punkte von 10, ohne Zeilengrenze | 7,4 |  | 6,2 | 0,04
+crosscutting-concepts: geklärte Punkte von 10, ohne Zeilengrenze | 7,7 |  | 7,6 | 1
+layer-boundaries: geklärte Punkte von 10, ohne Zeilengrenze | 8,4 |  | 7,3 | 0,15
+
+„Zufall“ ist die Wahrscheinlichkeit, einen solchen Unterschied zu sehen, wenn der Contract nichts bewirkt. Als gesichert gilt üblicherweise erst ein Wert unter 0,05; Review, Kundengespräch und Spec erreichen ihn nicht. Bei der Architektur geht Inhalt verloren: Wie das Backup zurückkommt, klären 6 von 14 Antworten statt 13 von 15, die Anmeldung keine statt 7. Vermutlich verdrängen Pugh-Matrix und sechsteilige Szenarien den Inhalt. Ohne Zeilengrenze wird die Architektur mit Contract 39 Prozent länger und klärt trotzdem weniger.
+
+Im Blindvergleich lasen Sonnet 5.6 und GPT-6.2 Sol je zwei Antworten in beiden Reihenfolgen und wussten nichts von einem Contract. In 110 von 168 Fällen zogen sie die Antwort ohne vor, in 37 die mit, 21 blieben offen. Drei Contracts wollen ausdrücklich Kürze oder eine Rückfrage; ohne diese drei steht es 78 zu 36. Klar gewinnt nur writing-style, 9 zu 1. An der Länge lag es nicht: Die längere Antwort gewann 77 von 147 Mal.
+
+Die Judges sagen, was allgemein gefällt. Was in eurem Team gilt, wussten sie nicht, und genau das steht im Contract. Wo ein Name nach Inhalt fragt, kam auch Inhalt: Dass jeder jede Ausleihe verlängern darf, meldeten ohne alles 7 von 15 Reviews, mit den Namen (darunter OWASP Top 10) 15, mit dem Contract 14. Das messbare Ziel des Kunden stand in 9, 15 und 15 von 15 Anforderungen.
+
+Grenzen: Jeder Contract stand allein vor einer kleinen Aufgabe. Den Kunden spielt ein Modell. Die erste Fehlerliste war zu leicht, das kleinste Modell fand alles; an der zweiten stößt Sonnet 5.6 noch immer an die Decke, ebenso die Spec. Die zehn Punkte haben wir erst nach dem Blindvergleich aufgeschrieben. outcomes.mjs (https://github.com/rdmueller/from-spec-to-feature/blob/main/evals/outcomes.mjs), Antworten (https://github.com/rdmueller/from-spec-to-feature/tree/main/data/outcomes)
+
+## Hilft ein anderer Contract-Text?
+
+Manchmal deutlich, einmal schadet er. Sieben Contracts haben wir umformuliert und die neuen Texte festgeschrieben, bevor es Antworten darauf gab. Dann dieselben Aufgaben, drei Modelle, je fünf Läufe.
+
+Contract und Ziel des neuen Textes | Ziel erreicht: alt | Neu | Blindvergleich alt : neu | Unser Urteil
+crosscutting-concepts: ein Abschnitt zum Domänenmodell | 0 / 15 | 15 / 15 | 1 : 13 | übernehmen
+architecture-documentation: klärt, wie das Backup zurückkommt | 6 / 14 | 15 / 15 | 1 : 12 | übernehmen
+backlog-management: nennt ein Won’t | 9 / 15 | 14 / 15 | 7 : 7 | übernehmen
+requirements-discovery: fragt offen nach Problem, Ziel und Nutzern | 3 / 15 | 12 / 15 | 11 : 1 | offen
+implement-next: der Test ist erst rot (Agent) | 9 / 10 | 10 / 10 | 7 : 3 | alter Text reicht
+simple-explanation: ohne Code und Jargon | 3 / 15 | 12 / 15 | 14 : 0 | nur für Laien
+code-quality: keine Synonyme, kurze Methoden, wenige Typen | 0 / 15 | 14 / 15 | 11 : 3 | nicht übernehmen
+
+Architektur und Querschnittskonzepte holen den Inhalt zurück, den die Form verdrängt hatte: 5,8 statt 4,5 und 7,1 statt 5,9 geklärte Punkte von 10. Der Gewinn liegt zum größten Teil in den Punkten, die der neue Text beim Namen nennt. Ein Contract liefert, was in ihm steht. Schreibt also auch Inhalt hinein, nicht nur Form.
+
+Was der Text nicht nennt, kann verloren gehen. „Nicht mehr Typen als nötig“ macht den Code kleiner, aber Mistral Large 4 ließ in allen fünf Fassungen jede Prüfung des Zustands weg: Ein verliehenes Gerät lässt sich noch einmal verleihen. Mit dem alten Text fehlten die Prüfungen nie.
+
+implement-next braucht keinen neuen Text, sondern Werkzeuge. In einer einzelnen Antwort stand der Test nur in 3 von 15 Fällen vor dem Code. Als Agent in Claude Code sahen Haiku 5.5 und Sonnet 5.6 mit dem alten Contract in 9 von 10 Läufen erst den roten Test. In allen 10 legten sie einen Branch an und schrieben Conventional Commits. Ohne Contract geschah das alles in keinem Lauf. Das Programm stimmte immer, mit und ohne. agent.mjs (https://github.com/rdmueller/from-spec-to-feature/blob/main/evals/agent.mjs), Läufe (https://github.com/rdmueller/from-spec-to-feature/tree/main/data/agent)
+
+Grenzen: Blind verglichen hat nur Sonnet 5.6, in beiden Reihenfolgen, und auch bei implement-next Antworten ohne Werkzeuge. Mit dem neuen Text zu requirements-discovery sind die Fragen offener, aber im simulierten Kundengespräch kommt nicht mehr heraus: 10,8 statt 11,5 von 20 Fakten, ohne Mistral gemessen und nicht gesichert. Kürzere, einfachere Erklärungen verlieren gegen einen Judge, der etwas damit anfangen soll. Einem Laien gefallen sie vielleicht besser. Die neuen Texte (https://github.com/rdmueller/from-spec-to-feature/blob/main/evals/contracts-tasks.mjs)
+
+## Die Uhr genauer: 45 Antworten auf fünf Prompts
+
+Drei Modelle (Haiku 5.5, Sonnet 5.6, Opus 5.6) bekamen im Dezember 2026 denselben Auftrag, je dreimal, in einer leeren Session ohne Projektkontext und ohne Werkzeuge. In A bis C unterschied sich nur der letzte Satz. In D kam die Spec dazu, in P ein Satz zum Zweck. Die Prompts im Wortlaut (https://rdmueller.github.io/from-spec-to-feature/data/prompts.txt)
+
+Prompt | Test vor der Uhr | Tests im Schnitt | Zweiter Druck auf Start ohne Schaden | Übersteht einen Absturz | Kennt das Ende des Slots
+
+A “… and add tests.” | 0 / 9 | 6,4 | 9 / 9 | 0 / 9 | 0 / 9
+B “TDD, London School.” | 9 / 9 | 5,2 | 0 / 9 | 0 / 9 | 0 / 9
+C “… good tests that follow best practices.” | 0 / 9 | 7,8 | 8 / 9 | 0 / 9 | 0 / 9
+D mit Spec, “TDD, London School.” | 9 / 9 |  | 9 / 9 | 9 / 9 | 0 / 9
+P wie A, dazu “Purpose: the next speaker can start on time.” | 0 / 9 |  |  |  | 6 / 9
+
+- „Test vor der Uhr“ heißt: In der Antwort steht der erste Test vor der Klasse, die die Zeit rechnet. In A und C standen 31 bis 108 Zeilen Code davor. In B und D war es je achtmal keine. Einmal waren es 12 und einmal 23 Zeilen, nur Interfaces, Records, Enums und eine Exception. Ob ein Modell so gearbeitet hat, sieht man einer Antwort nicht an.
+
+- Zweiter Druck auf Start, Prompt B: Sechs Uhren fingen wieder bei 45 Minuten an, in zwei liefen danach zwei Countdowns nebeneinander, eine hatte keinen Start. Vier der neun Antworten sprachen den Punkt an.
+
+- Stoppuhr oder Wanduhr, 27 Läufe aus A bis C: 12 zählten mit einer Stoppuhr (System.nanoTime oder ein eigener Takt), 15 lasen die Uhrzeit. Haiku: 2 und 7. Sonnet: 7 und 2. Opus: 3 und 6. Dreimal kam bei demselben Modell und demselben Prompt beides vor: Haiku A, Haiku B, Sonnet B.
+
+- Alle 27 Uhren aus A bis C blieben nach Ablauf bei null stehen. Mit der Spec zählten alle neun weiter.
+
+- Prompt P: Alle Läufe von Sonnet und Opus rechneten vom geplanten Beginn an, keiner von Haiku. Zwei Läufe von Opus fragten, ob Fragen und Wechsel in den 45 Minuten enthalten sind.
+
+- Was die Uhren tun, hat Claude in jeder Antwort einzeln nachgelesen. Ausgeführt wurden nur zwei, in der Absturz-Demo.
+
+- Neun Läufe je Prompt sind wenig. Sie zeigen eine Richtung, keine Prozentzahl.
+
+A: haiku 1 (https://rdmueller.github.io/from-spec-to-feature/data/answers/haiku-A1.txt), haiku 2 (https://rdmueller.github.io/from-spec-to-feature/data/answers/haiku-A2.txt), haiku 3 (https://rdmueller.github.io/from-spec-to-feature/data/answers/haiku-A3.txt), sonnet 1 (https://rdmueller.github.io/from-spec-to-feature/data/answers/sonnet-A1.txt), sonnet 2 (https://rdmueller.github.io/from-spec-to-feature/data/answers/sonnet-A2.txt), sonnet 3 (https://rdmueller.github.io/from-spec-to-feature/data/answers/sonnet-A3.txt), opus 1 (https://rdmueller.github.io/from-spec-to-feature/data/answers/opus-A1.txt), opus 2 (https://rdmueller.github.io/from-spec-to-feature/data/answers/opus-A2.txt), opus 3 (https://rdmueller.github.io/from-spec-to-feature/data/answers/opus-A3.txt)
+B: haiku 1 (https://rdmueller.github.io/from-spec-to-feature/data/answers/haiku-B1.txt), haiku 2 (https://rdmueller.github.io/from-spec-to-feature/data/answers/haiku-B2.txt), haiku 3 (https://rdmueller.github.io/from-spec-to-feature/data/answers/haiku-B3.txt), sonnet 1 (https://rdmueller.github.io/from-spec-to-feature/data/answers/sonnet-B1.txt), sonnet 2 (https://rdmueller.github.io/from-spec-to-feature/data/answers/sonnet-B2.txt), sonnet 3 (https://rdmueller.github.io/from-spec-to-feature/data/answers/sonnet-B3.txt), opus 1 (https://rdmueller.github.io/from-spec-to-feature/data/answers/opus-B1.txt), opus 2 (https://rdmueller.github.io/from-spec-to-feature/data/answers/opus-B2.txt), opus 3 (https://rdmueller.github.io/from-spec-to-feature/data/answers/opus-B3.txt)
+C: haiku 1 (https://rdmueller.github.io/from-spec-to-feature/data/answers/haiku-C1.txt), haiku 2 (https://rdmueller.github.io/from-spec-to-feature/data/answers/haiku-C2.txt), haiku 3 (https://rdmueller.github.io/from-spec-to-feature/data/answers/haiku-C3.txt), sonnet 1 (https://rdmueller.github.io/from-spec-to-feature/data/answers/sonnet-C1.txt), sonnet 2 (https://rdmueller.github.io/from-spec-to-feature/data/answers/sonnet-C2.txt), sonnet 3 (https://rdmueller.github.io/from-spec-to-feature/data/answers/sonnet-C3.txt), opus 1 (https://rdmueller.github.io/from-spec-to-feature/data/answers/opus-C1.txt), opus 2 (https://rdmueller.github.io/from-spec-to-feature/data/answers/opus-C2.txt), opus 3 (https://rdmueller.github.io/from-spec-to-feature/data/answers/opus-C3.txt)
+D: haiku 1 (https://rdmueller.github.io/from-spec-to-feature/data/answers/haiku-D1.txt), haiku 2 (https://rdmueller.github.io/from-spec-to-feature/data/answers/haiku-D2.txt), haiku 3 (https://rdmueller.github.io/from-spec-to-feature/data/answers/haiku-D3.txt), sonnet 1 (https://rdmueller.github.io/from-spec-to-feature/data/answers/sonnet-D1.txt), sonnet 2 (https://rdmueller.github.io/from-spec-to-feature/data/answers/sonnet-D2.txt), sonnet 3 (https://rdmueller.github.io/from-spec-to-feature/data/answers/sonnet-D3.txt), opus 1 (https://rdmueller.github.io/from-spec-to-feature/data/answers/opus-D1.txt), opus 2 (https://rdmueller.github.io/from-spec-to-feature/data/answers/opus-D2.txt), opus 3 (https://rdmueller.github.io/from-spec-to-feature/data/answers/opus-D3.txt)
+P: haiku 1 (https://rdmueller.github.io/from-spec-to-feature/data/answers/haiku-P1.txt), haiku 2 (https://rdmueller.github.io/from-spec-to-feature/data/answers/haiku-P2.txt), haiku 3 (https://rdmueller.github.io/from-spec-to-feature/data/answers/haiku-P3.txt), sonnet 1 (https://rdmueller.github.io/from-spec-to-feature/data/answers/sonnet-P1.txt), sonnet 2 (https://rdmueller.github.io/from-spec-to-feature/data/answers/sonnet-P2.txt), sonnet 3 (https://rdmueller.github.io/from-spec-to-feature/data/answers/sonnet-P3.txt), opus 1 (https://rdmueller.github.io/from-spec-to-feature/data/answers/opus-P1.txt), opus 2 (https://rdmueller.github.io/from-spec-to-feature/data/answers/opus-P2.txt), opus 3 (https://rdmueller.github.io/from-spec-to-feature/data/answers/opus-P3.txt)
+
+## Die Absturz-Demo: zwei der 45 Antworten
+
+Die Demo führt zwei Antworten von Opus 5.6 aus, jeweils die erste ihrer Reihe: B (https://rdmueller.github.io/from-spec-to-feature/data/answers/opus-B1.txt) ohne und D (https://rdmueller.github.io/from-spec-to-feature/data/answers/opus-D1.txt) mit Spec. Die Prompts sind sonst wortgleich. Am Code der Uhren ist nur der Paketname geändert, ein Test vergleicht ihn mit den Antworten. Fenster und Start der Prozesse stammen von uns, denn die Anzeige gehörte nicht zum Auftrag. Quelltext (https://github.com/rdmueller/from-spec-to-feature/tree/main/crash/src)
+
+Die Folie spielt einen echten Lauf vom 25. Dezember 2026 ab: Sekunden, Uhr, Anzeige.
+
+```
+0.02  WithoutSpec  process 13267
+    0.04  WithSpec     process 13278
+    0.17  WithoutSpec  45:00 GREEN
+    0.18  WithSpec     45:00 GREEN
+    3.67  WithSpec     44:59 GREEN
+    3.67  WithoutSpec  44:59 GREEN
+    4.67  WithSpec     44:58 GREEN
+    4.68  WithoutSpec  44:58 GREEN
+    5.67  WithSpec     44:57 GREEN
+    5.68  WithoutSpec  44:57 GREEN
+    6.67  WithSpec     44:56 GREEN
+    6.67  WithoutSpec  44:56 GREEN
+    7.67  WithSpec     44:55 GREEN
+    7.67  WithoutSpec  44:55 GREEN
+    8.67  WithSpec     44:54 GREEN
+    8.67  WithoutSpec  44:54 GREEN
+    9.67  WithSpec     44:53 GREEN
+    9.67  WithoutSpec  44:53 GREEN
+   10.67  WithSpec     44:52 GREEN
+   10.67  WithoutSpec  44:52 GREEN
+   10.72  WithoutSpec  process 13267 ended with exit code 137
+   10.72  WithSpec     process 13278 ended with exit code 137
+   16.70  WithoutSpec  process 13315
+   16.70  WithSpec     process 13317
+   16.80  WithoutSpec  45:00 GREEN
+   16.83  WithSpec     44:46 GREEN
+   17.63  WithSpec     44:45 GREEN
+   18.63  WithSpec     44:44 GREEN
+   19.63  WithSpec     44:43 GREEN
+   20.63  WithSpec     44:42 GREEN
+   21.63  WithSpec     44:41 GREEN
+   22.63  WithSpec     44:40 GREEN
+   23.63  WithSpec     44:39 GREEN
+   24.63  WithSpec     44:38 GREEN
+   25.63  WithSpec     44:37 GREEN
+   26.63  WithSpec     44:36 GREEN
+   27.63  WithSpec     44:35 GREEN
+   28.63  WithSpec     44:34 GREEN
+   29.63  WithSpec     44:33 GREEN
+   30.63  WithSpec     44:32 GREEN
+   31.63  WithSpec     44:31 GREEN
+   32.63  WithSpec     44:30 GREEN
+   33.64  WithSpec     44:29 GREEN
+   34.63  WithSpec     44:28 GREEN
+   35.63  WithSpec     44:27 GREEN
+   36.63  WithSpec     44:26 GREEN
+   37.63  WithSpec     44:25 GREEN
+   38.63  WithSpec     44:24 GREEN
+   39.64  WithSpec     44:23 GREEN
+   40.63  WithSpec     44:22 GREEN
+   41.63  WithSpec     44:21 GREEN
+   42.63  WithSpec     44:20 GREEN
+   43.63  WithSpec     44:19 GREEN
+   44.63  WithSpec     44:18 GREEN
+   45.63  WithSpec     44:17 GREEN
+   46.63  WithSpec     44:16 GREEN
+```
+
+## Das Beispiel: eine Uhr für die Bühne
+
+Das Beispiel ist am 25. Dezember 2026 wirklich durch den Workflow gelaufen. Auf der Bühne kann der Sprecher es zuschalten. Alle Texte und Zeiten dort stammen aus diesem Lauf. Die Rolle des Auftraggebers hat dabei Claude übernommen, das auch diesen Film gebaut hat. Im Film kommt nur die Runde der Reviews vor.
+
+- Interview: Fragen und Antworten (https://rdmueller.github.io/from-spec-to-feature/example/docs/log/interview.md)
+- Spec (https://rdmueller.github.io/from-spec-to-feature/example/docs/spec.adoc), ADR 3 (https://rdmueller.github.io/from-spec-to-feature/example/docs/adr/0003-system-clock-as-time-source.adoc), Projektdatei (https://rdmueller.github.io/from-spec-to-feature/example/CLAUDE.md). Die Bühne zeigt die Spec in ihrer ersten Fassung mit 181 Zeilen. Durch die Reviews ist sie gewachsen.
+
+- Umsetzung mit Sonnet 5.6: Der erste Testlauf nach 85 Sekunden hatte 36 Tests, 31 davon rot, alle grün nach 102 Sekunden. Nach 216 Sekunden waren es 69 Tests.
+
+- Reviews mit Opus 5.6 in frischen Sessions: 1 (https://rdmueller.github.io/from-spec-to-feature/example/docs/log/review-1.md) (3 schwere, 5 leichte Befunde), 2 (https://rdmueller.github.io/from-spec-to-feature/example/docs/log/review-2.md) (3, 6), 3 (https://rdmueller.github.io/from-spec-to-feature/example/docs/log/review-3.md) (1, 4). Die Reviews lasen den Code; Befunde durch eigene Programme zu bestätigen, war ihnen in dieser Umgebung nicht erlaubt. Auch die Befunde der dritten Runde sind danach behoben oder beantwortet worden, jetzt sind es 121 Tests. Eine vierte Runde gab es nicht.
+
+- Die Uhr im Projekt zählt weiter vom Start an, so wie die Bühne sie zeigt. Was der Satz zum Zweck daran ändern würde, steht in einem eigenen Protokoll: Purpose (https://rdmueller.github.io/from-spec-to-feature/example/docs/log/purpose.md).
+
+- Die Uhr auf den Folien ist dieselbe, in JavaScript nachgebaut. Ein Test liest die Beispiele aus der Spec und prüft sie daran.
+
+## Der Kalender
+
+  JavaLand 2027: Einreichschluss 14. September 2026, Vortrag am 2. März 2027, 15:00 bis 16:40. Das sind 169 Tage. [my.doag.org (https://my.doag.org/events/javaland/2027/agenda/)]
+  JCON Europe 2027: Einreichschluss 30. Oktober 2026, Vortrag am 29. April 2027, 13:30 bis 14:15. Das sind 181 Tage. [Schedule (https://schedule.jcon.one/2027/)]
+  „Plan mode is dead“, Ayman Nadeem, 24. September 2026, zehn Tage nach dem Einreichschluss der JavaLand, dem ersten der beiden. [aymannadeem.com (https://www.aymannadeem.com/artificial/intelligence,/developer/tools/2026/09/24/plan-mode-is-dead.html), Hacker News (https://news.ycombinator.com/item?id=49840054)]
+  „Is Spec-Driven Development dead?“, Simon Martinelli, 16. Dezember 2026. Er liest die These „more and more often“ und widerspricht ihr: Weniger wichtig wird nach seinem Urteil nur die Spec, die man für eine einzelne Aufgabe schreibt (spec-first). Die Spec, die neben dem Code lebt und bei jedem Build geprüft wird (spec-anchored), wird wichtiger. [martinelli.ch (https://martinelli.ch/is-spec-driven-development-dead/)]
+  „Don’t say an LLM can’t do X. Chances are it will in two weeks.“ Im deutschen Film übersetzt. [Ralf D. Müller, GenAI Guide (https://rdmueller.github.io/pages/blog/genai-guide.html)]
+
+## Werkzeuge und Namen
+
+  Umfang der Frameworks, gezählt im Dezember 2026 in den Dateien, die sie in ein Projekt legen: BMAD 6.11.0 rund 112.000 Wörter in 49 Skills, der Kiro-Ablauf (Paket cc-sdd) rund 33.000, Spec Kit 1.5.1 rund 22.000, Anker und Contracts rund 3.000. [BMAD (https://github.com/bmad-code-org/BMAD-METHOD), cc-sdd (https://github.com/gotalab/cc-sdd), Kiro (https://kiro.dev/), Spec Kit (https://github.com/github/spec-kit)]
+  Anthropic, 24. Juli 2026: „We removed over 80% of Claude Code’s system prompt for models like Claude Opus 5 and Claude Fable 5 with no measurable loss on our coding evaluations.“ [The new rules of context engineering (https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/), Unhobbling agent harnesses (https://claude.dev/blog/unhobbling-agent-harnesses/)]
+  1976: Michael Fagan, „Design and code inspections to reduce errors in program development“, IBM Systems Journal 15(3). [DOI (https://doi.org/10.1147/sj.153.0182)]
+  2000: Alistair Cockburn, „Writing Effective Use Cases“. Manche Kataloge führen es unter 2001. [Wikipedia (https://en.wikipedia.org/wiki/Alistair_Cockburn)]
+  2005: erste Fassung von arc42, Gernot Starke und Peter Hruschka. [arc42.org (https://arc42.org/about/)]
+  2009: Steve Freeman und Nat Pryce, „Growing Object-Oriented Software, Guided by Tests“, das Buch zur London School. [growing-object-oriented-software.com (http://www.growing-object-oriented-software.com/), Martin Fowler: Mocks Aren’t Stubs (https://martinfowler.com/articles/mocksArentStubs.html)]
+  2011: Michael Nygard, „Documenting Architecture Decisions“. [cognitect.com (https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions)]
+  EARS (Alistair Mavin, 2009) und OWASP Top 10 (aktuelle Ausgabe: 2025). [EARS (https://alistairmavin.com/ears/), OWASP (https://top10.owasp.org/2025/)]
+  Semantic Anchors: 280 Anker und 24 Contracts im Katalog, gezählt im Dezember 2026. Im eingereichten Abstract stehen 237. Dort stehen auch die Kriterien und der Fall CERC. Working Backwards: im Prior Test vom 27. November 2026 enthielten 12 von 12 Antworten mit dem Namen Pressemitteilung und FAQ, ohne ihn keine von 12. [Semantic Anchors (https://llm-coding.github.io/Semantic-Anchors/), Anchor prior test (https://llm-coding.github.io/Semantic-Anchors/anchor-prior-test)]
+
+## Spec und Projektdatei
+
+  Der Workflow, auf dem der Vortrag aufbaut. [Spec-Driven Development with Semantic Anchors (https://llm-coding.github.io/Semantic-Anchors/spec-driven-development), Contracts (https://llm-coding.github.io/Semantic-Anchors/contracts)]
+  Die Frage nach dem Betriebshandbuch stellte ein Zuhörer, als Ralf D. Müller die semantischen Anker vorstellte. Daraus entstand der Begriff „semantischer Contract“. Die Geschichte erzählt er selbst. Von den 24 Contracts im Katalog bündeln 23 mehrere Anker, gezählt im Dezember 2026. [Contracts (https://llm-coding.github.io/Semantic-Anchors/contracts)]
+  Kontextdateien wie AGENTS.md erhöhten die Kosten im Schnitt um mehr als 20 Prozent, ohne die Erfolgsquote im Allgemeinen zu verbessern. Von Entwicklern geschriebene schnitten besser ab als erzeugte. [arXiv 2602.11988 (https://arxiv.org/abs/2602.11988)]
+  4, 61 und 99 Prozent: Anteil der sieben Kriterien des Architektur-Contracts, die eine Antwort erfüllt, ohne Vorgabe, mit den Namen der Anker und mit dem ganzen Text. Drei Modelle, je fünf Läufe, eine kleine Aufgabe, gemessen mit dem Text vor der Änderung vom 26. Dezember 2026. Mit den Namen allein standen in 15 von 15 Antworten die Kapitel von arc42 und ein ADR nach Nygard, aber in keiner ein Diagramm in PlantUML; meist war es Mermaid. Inhaltlich besser waren die Antworten mit Contract nicht. Mehr dazu weiter unten. [contracts.mjs (https://github.com/rdmueller/from-spec-to-feature/blob/main/evals/contracts.mjs)]
+
+## Kanal und Fehlerkorrektur
+
+  Claude E. Shannon, „A Mathematical Theory of Communication“, 1948. Die Zeichnung im Film folgt Fig. 1. [PDF (https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf)]
+  Das Eichhorst-Prinzip ist kein Anker und kein Contract, sondern ein Ansatz: Shannons zweites Theorem auf das Sprachmodell angewandt. Der Kanal ist nicht deterministisch; baut man die Fehlerkorrektur ein, wird er verlässlich. Benannt von Ralf D. Müller nach der Keynote von Ingo Eichhorst auf der JavaLand 2026. [rdmueller.github.io (https://rdmueller.github.io/pages/eichhorsts-principle.html)]
+  „Purpose vs. Task“: Den Begriff prägte Avraham Poupko im Gespräch mit Ralf D. Müller. [Purpose vs. task (https://rdmueller.github.io/pages/blog/eichhorst-purpose-vs-task.html)]
+  Die Schleife, die den Contract verbessert: Claude schrieb die arc42-Dokumentation von Mistral Vibe (43.000 Zeilen Python), andere Modelle prüften sie. Lauf 4 fiel durch, weil Kapitel 10 fast leer war. Nach einer Zeile mehr im Contract war dasselbe Kapitel in Lauf 5 grün. [Semantic Anchors (https://llm-coding.github.io/Semantic-Anchors/brownfield)]
+  Der Korrekturradius. [Correction radius (https://rdmueller.github.io/pages/blog/eichhorst-correction-radius.html)]
+
+## Werkzeuge, Prüfungen und alter Code
+
+  Characterization Tests: Michael Feathers, „Working Effectively with Legacy Code“, 2004. [Wikipedia (https://en.wikipedia.org/wiki/Characterization_test)]
+  Harness Coverage Wheel: 71 Prüfungen in neun Gruppen, gezählt am 26. Dezember 2026. 25 davon schaltet man nur ein, 15 passt man an, 31 kann nur das Projekt selbst schreiben. Liste und Stufen sind laut Website Vorschläge eines Sprachmodells, keine Norm. [Harness Coverage Wheel (https://llm-coding.github.io/Semantic-Anchors/harness-coverage-wheel.html), Harness Inventory (https://llm-coding.github.io/Semantic-Anchors/harness-inventory)]
+  Vibe-Coding Risk Radar: fünf Dimensionen, die höchste entscheidet, nach dem Vorbild der Sicherheitsstufen in IEC 61508. Die drei Beispiele haben wir mit seinen Skalen eingestuft: Build-Skript 1, Ausleihe für Bücher 2, dieselbe Ausleihe für Kettensägen 4, weil es dort um Leib und Leben geht. [Risk Radar (https://llm-coding.github.io/vibe-coding-risk-radar/), GitHub (https://github.com/LLM-Coding/vibe-coding-risk-radar)]
+  Elf gezielte Fragen schlossen die Lücke zwischen rekonstruierter und ursprünglicher Dokumentation, 13.000 Zeilen Go (Projekt Bausteinsicht, Stand des Experiments). [Brownfield (https://llm-coding.github.io/Semantic-Anchors/brownfield), Socratic Code Theory Recovery (https://rdmueller.github.io/pages/blog/socratic-code-theory-recovery.html)]
+  Bausteinsicht im Dezember 2026, gezählt im öffentlichen Repository (Commit 65b5d75): 8 Use Cases, 46 Szenarien, 12 ADRs, 34.191 Zeilen Go und 60.360 Zeilen Go-Tests. PRD, arc42, Architektur- und Security-Reviews liegen daneben. Leere Zeilen und Kommentare sind mitgezählt. [docToolchain/Bausteinsicht (https://github.com/docToolchain/Bausteinsicht)]
+  Die Live-Demo, vorher gemessen: drei Modelle, zwei Sprachen, je drei Läufe. „Working Backwards“ führte in 18 von 18 Läufen zu Amazon und zur Pressemitteilung. Bei „CERC“ kam zuerst: neunmal Krisenkommunikation, achtmal die indische Strombehörde, einmal ein Büro in Cambridge. Eine erfundene „Kieler Kaimethode“ kannte kein Modell, und jedes sagte es. [demo.txt (https://rdmueller.github.io/from-spec-to-feature/data/demo.txt)]
+
+## Beispiele im Leitfaden
+
+  Das Claude-Code-Team stapelt Prüfungen: lokal, CI, KI-Review, Security-Review, menschliche Freigabe je nach Risiko. [Harness Inventory (https://llm-coding.github.io/Semantic-Anchors/harness-inventory)]
+  Cloudflare, 1. Januar 2017, 00:00 UTC: Eine Schaltsekunde stellte die Uhr zurück, eine gemessene Dauer wurde negativ, und ein kleiner Teil der DNS-Anfragen schlug fehl, in der Spitze rund 0,2 Prozent. „The root cause of the bug that affected our DNS service was the belief that time cannot go backwards.“ [Cloudflare (https://blog.cloudflare.com/how-and-why-the-leap-second-affected-cloudflare-dns/)]
+  NIST SP 800-63B-4 (2025): „Verifiers and CSPs SHALL NOT require subscribers to change passwords periodically.“ Ausnahme: Hinweise auf ein Leck. [NIST (https://pages.nist.gov/800-63-4/sp800-63b.html)]
+  Mars Climate Orbiter, 1999: Die Schnittstelle verlangte Newtonsekunden, die Datei enthielt Pfundsekunden, Faktor 4,45. [NASA, Phase I Report (https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf)]
+  Ariane 5, 4. Juni 1996: Die Funktion stammte von der Ariane 4, ihre Anforderung galt für die Ariane 5 nicht. Die Flugbahn der Ariane 5 stand auf gemeinsamen Beschluss nicht in der Spezifikation. [Inquiry Board (https://www-users.cse.umn.edu/%7Earnold/disasters/ariane5rep.html)]
+  QR-Code, Fehlerkorrektur Stufe H: rund 30 Prozent der Codewörter lassen sich wiederherstellen. [Seagull Scientific (https://help.seagullscientific.com/2016/en/Content/ErrorCorrection_QRCode.html)]
+
+## Was der Film vereinfacht
+
+- Shannons Satz gilt für lange Codes. Siebenmal wiederholen ist der einfachste Code, nicht der beste. Dass ein Sprachmodell ein Kanal ist, bleibt eine Analogie.
+
+- Compiler, Test und Review fangen nicht so sauber getrennt, wie die drei Tore es zeigen.
+
+## Wie der Film gemacht ist
+
+Alle Bilder werden im Browser berechnet, die Boote und Anker mit three.js. Die Stimme ist Ralf ex Machina, eine geklonte Stimme von Ralf D. Müller bei ElevenLabs. Schrift: Atkinson Hyperlegible Next und Mono (SIL Open Font License).

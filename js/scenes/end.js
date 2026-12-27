@@ -6,6 +6,7 @@ import { box, fleet, irons, placeIrons, CARGO } from './names.js';
 import { ASKED, BUILT } from '../data.js';
 import { gale, chart, COURSE } from './prologue.js';
 import { target } from './things.js';
+import { qr } from '../qr.js';
 
 // ------------------------------------------------------------------ the lighthouse: the question again, with the purpose
 // what the 30 answers to "Which rules are missing here?" talk about, without and with the purpose (data/lending, N and Q)
@@ -49,10 +50,11 @@ scene('close', { theme: 'day', deep: (s) => under(depth(s)), settle: 1.6,
     <div data-k="sdd" class="x nw" style="${at(90, 588)}font-size:92px;letter-spacing:-.035em;line-height:1.1">Spec-Driven Development</div><div data-k="fw" class="dim b" style="${at(90, 712, 1420)}font-size:46px">${de ? 'Das Framework vielleicht.' : 'The framework, maybe.'} <span data-k="sp" style="color:var(--fg)">${de ? 'Die Spec nicht.' : 'The spec is not.'}</span></div>
     <div data-k="you" class="x" style="${at(90, 600, 1420)}font-size:62px;letter-spacing:-.03em;line-height:1.12">${de ? 'Über dich weiß es nur,<br>was du aufschreibst.' : 'About you, it only knows<br>what you write down.'}</div>
     <div data-k="take" style="${at(90, 600, 1420)}"><b class="x" style="font-size:50px;letter-spacing:-.02em">rdmueller.github.io/from-spec-to-feature</b><div style="font-size:30px;margin-top:12px" class="dim">${de ? 'Ankerliste, Projektdatei, alle Quellen, alle Evals als Code' : 'the list of anchors, the project file, all sources, all evals as code'}</div></div>
+    <div data-k="qr" style="${at(1210, 520)}">${qr(300)}</div>
     <div data-k="fin" class="x nw" style="${at(90, 752)}font-size:58px;letter-spacing:-.02em;line-height:1.15">${de ? 'Danke für eure Aufmerksamkeit.' : 'Thank you for your attention.'}</div>`; },
   world(s) { const y = depth(s), d = s.p('k', 4.2), away = s.p('h', 7, 0.6); return { T: s.T, deep: under(y), clear: 80 * d, cam: [lerp(2, 2 * GAP, d), y, lerp(25, 68, d)], look: [lerp(2, 2 * GAP, d), lerp(2.2, FLOOR + 2.2, d) - 9 * Math.sin(Math.PI * d), lerp(-6, -2, d)], boats: fleet(s.T, away * 0.75), cargo: CARGO }; },
   frame(s, r, st) {
-    const k = s.p('take', 0.5), m = s.p('mon', 0.4), y = s.p('next', 0.4); show(r.sdd, s.p('dead', 0.4) * (1 - m) * (s.on('live') ? 1 : 0.55)); show(r.fw, s.p('boat', 0.4) * (1 - m)); show(r.sp, s.p('live', 0.4)); r.t.forEach((el, i) => show(el, s.p(`k${i + 1}`, 0.5) * (1 - y))); show(r.top, s.p('why', 0.5) * (1 - y)); show(r.you, s.p('you', 0.4) * (1 - k)); show(r.take, k); show(r.fin, s.p('end', 0.3)); placeIrons(st, st.world, r, () => s.p('k', 0.8, 3.2), 1);
+    const k = s.p('take', 0.5), m = s.p('mon', 0.4), y = s.p('next', 0.4); show(r.sdd, s.p('dead', 0.4) * (1 - m) * (s.on('live') ? 1 : 0.55)); show(r.fw, s.p('boat', 0.4) * (1 - m)); show(r.sp, s.p('live', 0.4)); r.t.forEach((el, i) => show(el, s.p(`k${i + 1}`, 0.5) * (1 - y))); show(r.top, s.p('why', 0.5) * (1 - y)); show(r.you, s.p('you', 0.4) * (1 - k)); show(r.take, k); show(r.qr, s.mode === 'stage' ? k : 0); show(r.fin, s.p('end', 0.3)); placeIrons(st, st.world, r, () => s.p('k', 0.8, 3.2), 1);
   },
   thread(s, r, st) {                       // the strike through the title sinks and becomes its underline; at the end the thanks from the opening get one
     const w = st.world, b = box(st, r.fin), t = box(st, r.sdd), off = 1 - s.p('mon', 0.4), sy = lerp(t.y + t.h * 0.56, t.y + t.h + 2, s.p('live', 0.5)), more = []; if (s.p('dead', 0.1) > 0 && off > 0) more.push({ pts: part(line(t.x, sy, t.x + t.w, sy), Math.max(0.03, s.p('dead', 0.7, 0.5))), w: 12, a: s.p('dead', 0.2, 0.5) * off }); if (s.p('end', 0.2) > 0) more.push({ pts: part(line(b.x, b.y + b.h + 12, b.x + b.w, b.y + b.h + 12), Math.max(0.03, s.p('end', 1.1, 0.2))), w: 10 });

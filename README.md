@@ -45,6 +45,8 @@ The slide has a small sign for you next to its number: a dot means keep going, f
 
 Circles are handles: drag them to move the noise or the initial error.
 
+**Talk it over.** At the end of the film and on *To take home* there is a [TalkItOver](https://raifdmueller.github.io/talkitover/) button. It hands the talk to the viewer's own Claude or ChatGPT, which then asks what they want to use it for. On stage, the last slide has a QR code to that page. What the LLM reads is in `text/`, written from the talk by `node tools/texts.mjs`; a test fails when it is out of date. A link with `?from=95` opens the film at second 95.
+
 **Without a network:** the page [To take home](https://rdmueller.github.io/from-spec-to-feature/take-home.html) saves the whole talk as one file. `node tools/bundle.mjs` writes the same file to `dist/`.
 
 ## What is real
@@ -80,6 +82,9 @@ js/stage-clock.js      the clock on the slides, checked against the examples in 
 js/crash-log.js        a recorded run of the crash demo, played by the slide
 crash/                 the crash demo: two answers of the measurement, unchanged, and the window around them
 js/bundle.js           packs the talk into one file, in the browser and in Node
+js/ask.js              the button for the viewer's own LLM: its prompt and the files it names
+tools/texts.mjs        writes these files to text/
+tools/narrate.mjs      records the narration
 ```
 
 To change the narration, edit `js/script.js` and run the tool with your own key:
@@ -110,6 +115,6 @@ The talk grew up in [retro-video-demo-new](https://github.com/rdmueller/retro-vi
 
 ## Credits
 
-- [three.js](https://threejs.org/) (MIT license, see `vendor/THREE-LICENSE`).
+- [three.js](https://threejs.org/) (MIT license, see `vendor/THREE-LICENSE`) and [TalkItOver](https://github.com/raifdmueller/talkitover) (MIT license, in the head of `vendor/talkitover.js`).
 - [Atkinson Hyperlegible Next and Mono](https://github.com/googlefonts/atkinson-hyperlegible-next) (SIL Open Font License, see `fonts/LICENSE`).
 - The narration is a cloned voice, used with the speaker's consent and synthesised with [ElevenLabs](https://elevenlabs.io/). Music and sounds are computed in the browser.

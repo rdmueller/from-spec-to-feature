@@ -1,0 +1,132 @@
+# Zum Mitnehmen
+Page: https://rdmueller.github.io/from-spec-to-feature/take-home.html?lang=de
+
+Eine Liste von Ankern, eine Projektdatei und drei kurze Prompts. Mehr braucht der Einstieg nicht.
+
+## Dein eigenes LLM kann den Vortrag mit dir besprechen
+
+Der Button öffnet Claude oder ChatGPT mit einem fertigen Prompt. Dein LLM liest den Sprechertext, die Quellen und die Messungen und fragt zuerst dich: Woran arbeitest du, und was davon willst du dort benutzen? Was ihr besprecht, sehen wir nicht.
+
+Das bekommt es zu lesen: Der ganze Sprechertext (https://rdmueller.github.io/from-spec-to-feature/text/film-de.txt), Quellen und Rohdaten (https://rdmueller.github.io/from-spec-to-feature/text/sources-de.txt), Zum Mitnehmen (https://rdmueller.github.io/from-spec-to-feature/text/take-home-de.txt), Die Messungen (https://rdmueller.github.io/from-spec-to-feature/text/evals.txt).
+
+## Die Projektdatei sagt, wie ihr arbeitet
+
+Leg sie als AGENTS.md oder CLAUDE.md ins Repository. Streich, was ihr nicht braucht, und ergänze, was das Modell nicht wissen kann: eure Begriffe und Entscheidungen. Was nur für ein Projekt gilt, steht in dessen Spec.
+
+```
+# <Project>: how we work
+
+<Language, build tool, test framework in one line>. Run `<test command>`.
+
+## Our own words, the same in every project
+- "<Operations manual>" means: <who is on call, who decides on a restore, whom the customer calls>
+
+## Requirements
+Clarify with the Socratic Method: at most three questions at a time, MECE.
+Ask me for decisions. Look up facts yourself.
+
+## Spec (docs/spec.adoc)
+- Use cases: fully dressed, according to Cockburn
+- Business rules: EARS syntax, one numbered list (BR-1, BR-2, …)
+- Acceptance criteria: Gherkin. Each scenario names the rule it proves.
+
+## Architecture (docs/adr/)
+- ADRs according to Nygard, with a three-point Pugh matrix
+
+## Implementation
+- TDD, London School. Each test names the rule it proves.
+- Conventional Commits
+
+## Review, in a fresh session
+- Fagan Inspection
+- OWASP Top 10
+
+## Done means
+1. All tests are green.
+2. Every review finding is fixed or answered.
+3. Spec and ADRs say what the code does.
+```
+
+herunterladen (https://rdmueller.github.io/from-spec-to-feature/take-home/AGENTS.md)
+
+## Danach reichen drei kurze Prompts
+
+```
+<Feature in zwei Sätzen>
+Purpose: <wozu, in einem Satz>
+
+Interview me until you can write the spec. Do not write any file yet.
+```
+
+```
+Implement UC-1.
+```
+
+```
+Review UC-1.
+```
+
+Die Zeile mit dem Zweck kann dir niemand abnehmen. Im Vortrag fand das Modell erst mit ihr die Regel, die gefehlt hat. Der dritte Prompt gehört in eine frische Session, am besten mit einem anderen Modell.
+
+## Die Anker, sortiert nach Arbeitsschritt
+
+### Anforderungen klären
+
+Socratic Method (https://llm-coding.github.io/Semantic-Anchors/#/anchor/socratic-method) | Das Modell fragt, statt zu raten.
+MECE (https://llm-coding.github.io/Semantic-Anchors/#/anchor/mece) | Fragen ohne Lücken und Überschneidungen.
+Impact Mapping (https://llm-coding.github.io/Semantic-Anchors/#/anchor/impact-mapping) | Vom Ziel zu dem, was gebaut wird.
+Working Backwards (https://llm-coding.github.io/Semantic-Anchors/#/anchor/working-backwards) | Pressemitteilung und FAQ vor dem Produkt.
+
+### Spezifizieren
+
+Use Cases according to Cockburn, fully dressed (https://llm-coding.github.io/Semantic-Anchors/#/anchor/cockburn-use-cases) | Akteur, Auslöser, gerader Weg, Abzweigungen, Garantien.
+EARS (https://llm-coding.github.io/Semantic-Anchors/#/anchor/ears-requirements) | Ein Satzmuster je Regel.
+Gherkin (https://llm-coding.github.io/Semantic-Anchors/#/anchor/gherkin) | Beispiele, die sich prüfen lassen.
+
+### Entwerfen
+
+arc42 (https://llm-coding.github.io/Semantic-Anchors/#/anchor/arc42) | Zwölf Kapitel Architekturdokumentation.
+C4 (https://llm-coding.github.io/Semantic-Anchors/#/anchor/c4-diagrams) | Diagramme auf vier Ebenen.
+ADR according to Nygard (https://llm-coding.github.io/Semantic-Anchors/#/anchor/adr-according-to-nygard) | Kontext, Entscheidung, Folgen.
+Pugh Matrix (https://llm-coding.github.io/Semantic-Anchors/#/anchor/pugh-matrix) | Alternativen im Vergleich, auch mit Minus.
+STRIDE (https://llm-coding.github.io/Semantic-Anchors/#/anchor/stride) | Sechs Arten von Bedrohungen.
+ATAM (https://llm-coding.github.io/Semantic-Anchors/#/anchor/atam) | Architektur gegen Qualitätsziele prüfen.
+
+### Umsetzen
+
+INVEST (https://llm-coding.github.io/Semantic-Anchors/#/anchor/invest) | Kleine, unabhängige Stories.
+TDD, London School (https://llm-coding.github.io/Semantic-Anchors/#/anchor/tdd-london-school) | Test zuerst, von außen nach innen, mit Mocks.
+TDD, Chicago School (https://llm-coding.github.io/Semantic-Anchors/#/anchor/tdd-chicago-school) | Test zuerst, von innen nach außen, geprüft wird der Zustand.
+Mikado Method (https://llm-coding.github.io/Semantic-Anchors/#/anchor/mikado-method) | Große Umbauten in kleinen, grünen Schritten.
+Conventional Commits (https://llm-coding.github.io/Semantic-Anchors/#/anchor/conventional-commits) | Commits, die man filtern kann.
+
+### Prüfen
+
+Fagan Inspection (https://llm-coding.github.io/Semantic-Anchors/#/anchor/fagan-inspection) | Review in festen Phasen, Befunde nach Schwere.
+OWASP Top 10 (https://llm-coding.github.io/Semantic-Anchors/#/anchor/owasp-top-10) | Die zehn wichtigsten Risiken für Webanwendungen.
+Five Whys (https://llm-coding.github.io/Semantic-Anchors/#/anchor/five-whys) | Von der Korrektur zur Ursache.
+Poka-Yoke (https://llm-coding.github.io/Semantic-Anchors/#/anchor/poka-yoke) | Den Fehler beim nächsten Mal unmöglich machen.
+
+Der ganze Katalog: llm-coding.github.io/Semantic-Anchors (https://llm-coding.github.io/Semantic-Anchors/)
+
+## Der Vortrag passt in eine Datei
+
+Film und Bühne in beiden Sprachen, mit Ton, 64 MB. Einmal speichern, danach läuft sie ohne Netz.
+
+## Die Absturz-Demo läuft auch bei dir
+
+Zwei Uhren vom selben Modell, eine ohne und eine mit Spec. Die Leertaste startet beide, schießt sie ab und startet sie neu. Du brauchst Java 21 oder neuer.
+
+crash-demo.jar (https://rdmueller.github.io/from-spec-to-feature/crash/crash-demo.jar) · Quelltext (https://github.com/rdmueller/from-spec-to-feature/tree/main/crash/src)
+
+```
+java -jar crash-demo.jar
+```
+
+## Einen eigenen Anker prüfst du in drei Schritten
+
+- Frag in einer leeren Session: „What concepts do you associate with ‚…‘?“ Mindestens zweimal, auch das kleinste Modell.
+- Lass eine kleine Aufgabe lösen, einmal mit dem Namen und einmal ohne.
+- Vergleiche. Was nur mit dem Namen auftaucht, hat der Name gebracht.
+
+Die ausführliche Anleitung (https://llm-coding.github.io/Semantic-Anchors/anchor-prior-test) · Unsere Messungen als Code (https://github.com/rdmueller/from-spec-to-feature/blob/main/evals/README.md) · Quellen und Rohdaten zum Vortrag (https://rdmueller.github.io/from-spec-to-feature/sources.html?lang=de)

@@ -15,3 +15,4 @@ pre { font: 400 15.5px/1.5 'Mono', ui-monospace, monospace; background: #f6faf9;
 @media (max-width: 560px) { table { font-size: 15px; } th { font-size: 13.5px; } th, td { padding-right: 9px; } td + td { white-space: nowrap; } .plain td + td { white-space: normal; } }
 .sc { break-inside: avoid; margin-top: 38px; } .sc h3 { font-size: 23px; margin: 0; } .sc > p { margin: 2px 0 8px; } .sc dl { display: grid; grid-template-columns: 9.5em 1fr; gap: 7px 18px; } .sc dt { margin: 0; color: #35525a; } .sc dd { max-width: 60ch; } .sc dd.you { color: #9c1f10; } ol { padding-left: 1.3em; margin: 8px 0; }
 @media (max-width: 560px) { .sc dl { grid-template-columns: 1fr; gap: 0; } .sc dd { margin-bottom: 10px; } }
+talk-it-over { font-size: 20px; font-weight: 600; --tio-fg: #fff; --tio-bg: #c42a17; --tio-hover: #9c1f10; --tio-border: #9c1f10; --tio-accent: #ffd9a0; --tio-menu-fg: #0e2a2f; --tio-menu-bg: #f6faf9; }
