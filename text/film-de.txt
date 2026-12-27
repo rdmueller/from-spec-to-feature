@@ -1,7 +1,9 @@
 # Von der Spec zum Feature
 Page: https://rdmueller.github.io/from-spec-to-feature/?lang=de
 
-Ein Vortrag von Ralf D. Müller als Film, 27 Minuten, gesprochen von der geklonten Stimme „Ralf ex Machina“. Jede Szene: Beginn, Titel, Link zur Stelle im Film, Sprechertext.
+Ein Vortrag von Ralf D. Müller als Film, 27 Minuten, gesprochen von der geklonten Stimme „Ralf ex Machina“. Er richtet sich an Java-Entwickler und Architekten, die schon mit Coding-Agenten arbeiten. Das durchgehende Beispiel, die Ausleihe mit der Kettensäge, ist in Java 21 programmiert, ebenso die Redezeit-Uhr. Bausteinsicht ist in Go geschrieben.
+
+Jede Szene: Beginn, Titel, Link zur Stelle im Film, Sprechertext.
 
 ## 0:00 Ein Vortrag über KI altert vor dem ersten Applaus
 https://rdmueller.github.io/from-spec-to-feature/?lang=de&from=0

@@ -1,7 +1,9 @@
 # From spec to feature
 Page: https://rdmueller.github.io/from-spec-to-feature/?lang=en
 
-A talk by Ralf D. Müller as a film, 26 minutes, spoken by the cloned voice “Ralf ex Machina”. Every scene: start, title, link to the place in the film, narration.
+A talk by Ralf D. Müller as a film, 26 minutes, spoken by the cloned voice “Ralf ex Machina”. It is made for Java developers and architects who already work with coding agents. The example that runs through it, the lending desk with the chainsaw, is written in Java 21, and so is the clock for the speaker. Bausteinsicht is written in Go.
+
+Every scene: start, title, link to the place in the film, narration.
 
 ## 0:00 A talk about AI ages before the first applause
 https://rdmueller.github.io/from-spec-to-feature/?lang=en&from=0
