@@ -1,6 +1,6 @@
 Bibliothek der Dinge: sechs Prompts, zehn Modelle von sechs Anbietern, je drei Läufe = 180 Antworten.
 A library of things: six prompts, ten models from six vendors, three runs each = 180 answers.
-Gemessen am 26. Dezember 2026 / measured on 26 December 2026. Ohne Projekt, ohne Tools / no project, no tools. node talk/evals/score.mjs lending
+Gemessen am 26. Dezember 2026 / measured on 26 December 2026. Ohne Projekt, ohne Tools / no project, no tools. node evals/score.mjs lending
 
                                     Prüfung nach Rückgabe   Einweisung für gefährliches Gerät
                                     inspection on return    training for dangerous tools
