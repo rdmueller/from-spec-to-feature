@@ -95,11 +95,11 @@ code-quality | 65 % |  | 59 % | 33 % | 33 %
 
 Im Mittel steigt „erfüllt“ von 34 auf 87 Prozent und „immer erfüllt“ von 20 auf 79. Verlässlich wird also, was der Contract festlegt. Der Wortlaut ist es nicht: Er schwankt mit Contract so stark wie ohne. Wo wir nur die Namen der Anker nannten, kamen 51 Prozent heraus, zwischen 23 ohne alles und 92 mit dem ganzen Text. Und SOLID, DRY und KISS (code-quality) ändern nichts Messbares.
 
-Gemessen ist, ob eine Antwort dem Contract folgt, nicht, ob sie besser ist; das fragt der nächste Abschnitt. Jeder Contract stand allein vor einer kleinen Aufgabe. Die Regeln der Auswertung haben wir nachgeschärft, nachdem wir Antworten gelesen hatten. contracts.mjs (https://github.com/rdmueller/from-spec-to-feature/blob/main/evals/contracts.mjs), Antworten (https://github.com/rdmueller/from-spec-to-feature/tree/main/data/contracts)
+Besser heißt in diesem Vortrag: Das Ergebnis passt zu dem, was euer Team verlangt. Genau das ist hier gemessen. Ob es auch mehr Inhalt hat, fragt der nächste Abschnitt. Jeder Contract stand allein vor einer kleinen Aufgabe. Die Regeln der Auswertung haben wir nachgeschärft, nachdem wir Antworten gelesen hatten. contracts.mjs (https://github.com/rdmueller/from-spec-to-feature/blob/main/evals/contracts.mjs), Antworten (https://github.com/rdmueller/from-spec-to-feature/tree/main/data/contracts)
 
-## Sind die Ergebnisse mit Contract besser?
+## Bringt ein Contract auch mehr Inhalt?
 
-In unseren kleinen Aufgaben nicht. Ein Contract macht ein Ergebnis passend, nicht besser. Gezählt haben wir hier nur Inhalt, nie die Form, die ein Contract verlangt. Dieselben drei Modelle, je Bedingung 13 bis 15 Läufe, ohne Zeilengrenze neun.
+In unseren kleinen Aufgaben nicht. Gezählt haben wir hier nur Inhalt, nie die Form, die ein Contract verlangt. Nicht gemessen haben wir, ob ein Team danach mit weniger Fehlern und weniger Nacharbeit arbeitet. Dieselben drei Modelle, je Bedingung 13 bis 15 Läufe, ohne Zeilengrenze neun.
 
 Im Schnitt | Ohne | Nur Namen | Mit | Zufall
 Review: gefunden von 19 eingebauten Fehlern | 14,8 | 15,2 | 15,6 | 0,05
@@ -279,7 +279,7 @@ Das Beispiel ist am 25. Dezember 2026 wirklich durch den Workflow gelaufen. Auf 
   Der Workflow, auf dem der Vortrag aufbaut. [Spec-Driven Development with Semantic Anchors (https://llm-coding.github.io/Semantic-Anchors/spec-driven-development), Contracts (https://llm-coding.github.io/Semantic-Anchors/contracts)]
   Die Frage nach dem Betriebshandbuch stellte ein Zuhörer, als Ralf D. Müller die semantischen Anker vorstellte. Daraus entstand der Begriff „semantischer Contract“. Die Geschichte erzählt er selbst. Von den 24 Contracts im Katalog bündeln 23 mehrere Anker, gezählt im Dezember 2026. [Contracts (https://llm-coding.github.io/Semantic-Anchors/contracts)]
   Kontextdateien wie AGENTS.md erhöhten die Kosten im Schnitt um mehr als 20 Prozent, ohne die Erfolgsquote im Allgemeinen zu verbessern. Von Entwicklern geschriebene schnitten besser ab als erzeugte. [arXiv 2602.11988 (https://arxiv.org/abs/2602.11988)]
-  4, 61 und 99 Prozent: Anteil der sieben Kriterien des Architektur-Contracts, die eine Antwort erfüllt, ohne Vorgabe, mit den Namen der Anker und mit dem ganzen Text. Drei Modelle, je fünf Läufe, eine kleine Aufgabe, gemessen mit dem Text vor der Änderung vom 26. Dezember 2026. Mit den Namen allein standen in 15 von 15 Antworten die Kapitel von arc42 und ein ADR nach Nygard, aber in keiner ein Diagramm in PlantUML; meist war es Mermaid. Inhaltlich besser waren die Antworten mit Contract nicht. Mehr dazu weiter unten. [contracts.mjs (https://github.com/rdmueller/from-spec-to-feature/blob/main/evals/contracts.mjs)]
+  4, 61 und 99 Prozent: Anteil der sieben Kriterien des Architektur-Contracts, die eine Antwort erfüllt, ohne Vorgabe, mit den Namen der Anker und mit dem ganzen Text. Drei Modelle, je fünf Läufe, eine kleine Aufgabe, gemessen mit dem Text vor der Änderung vom 26. Dezember 2026. Mit den Namen allein standen in 15 von 15 Antworten die Kapitel von arc42 und ein ADR nach Nygard, aber in keiner ein Diagramm in PlantUML; meist war es Mermaid. Mehr Inhalt hatten die Antworten mit Contract nicht. Mehr dazu weiter unten. [contracts.mjs (https://github.com/rdmueller/from-spec-to-feature/blob/main/evals/contracts.mjs)]
 
 ## Kanal und Fehlerkorrektur
 

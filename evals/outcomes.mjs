@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Do contracts lead to better results, or only to results that follow the contract? Nothing here asks for the form a contract demands.
+// Do contracts add content, or do they only make the results fit what the team asks for? Nothing here asks for the form a contract demands.
 //   node evals/outcomes.mjs review     [--runs 5] [--side 6]    a review of code with planted defects, then: which of them were found
 //   node evals/outcomes.mjs discovery  [--runs 5] [--conditions A,N,C]   a talk with a client who knows twenty facts, then: which of them reached the requirements
 //   node evals/outcomes.mjs spec                                three models of three vendors build each stored specification of contracts.mjs, then: do the programs behave alike

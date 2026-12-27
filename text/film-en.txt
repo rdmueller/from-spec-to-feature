@@ -90,82 +90,82 @@ https://rdmueller.github.io/from-spec-to-feature/?lang=en&from=711
 
 The contracts go into the one file that was left over. It is called CLAUDE.md or AGENTS.md and sits at the top of the project. Write it in English: in German, Claude needs over half as many tokens again for the same text. The spec sits next to it, because it holds for this project only. Both live in the repository, and whoever clones it works by the same rules. The file also says what done means: tests green, findings settled, docs current.
 
-## 12:26 A contract does not make it better, it makes it yours
+## 12:26 Better means: it fits you
 https://rdmueller.github.io/from-spec-to-feature/?lang=en&from=746
 
-Is such a file worth it? A study from 2026 says: on average, the results get no better, only a fifth more expensive. We asked something else: do you get what you asked for? Ask the model for an architecture, and it meets four per cent of the architecture contract. If you add the names of the anchors, it is sixty-one. The chapters of arc42 and the ADRs now come every time. There are diagrams, too, but never in PlantUML. No book says that you want them that way. With the whole contract, it is ninety-nine. That does not make the architecture better. It makes it yours. So the file takes names where there are names, and full sentences only for what no model can know.
+Is such a file worth it? A study from 2026 says: on average, the model solves no more tasks with it, it only costs a fifth more. We asked something else: do you get what you asked for? Ask the model for an architecture, and it meets four per cent of the architecture contract. If you add the names of the anchors, it is sixty-one. The chapters of arc42 and the ADRs now come every time. There are diagrams, too, but never in PlantUML. No book says that you want them that way. With the whole contract, it is ninety-nine. The architecture has no more content that way. It is better all the same: it fits you. So the file takes names where there are names, and full sentences only for what no model can know.
 
-## 13:19 Every step has a name
-https://rdmueller.github.io/from-spec-to-feature/?lang=en&from=799
+## 13:20 Every step has a name
+https://rdmueller.github.io/from-spec-to-feature/?lang=en&from=800
 
 That was a single use case. A whole system goes the same way, and every step on it has a name. First the requirements: settle the open questions, a PRD, use cases. Then the architecture: arc42, and every decision as an ADR. Then the backlog: small stories that can be shipped one by one. Then the implementation, story by story, the test first. And then the checks: review, security, trying it out. Whatever turns up on the way goes back into the spec. Otherwise it will soon be wrong. That makes twenty names, and no framework. This still works when things get bigger. Ralf's open-source project Bausteinsicht has gone this way: eight use cases, twelve architecture decisions, 34,000 lines of Go.
 
-## 14:17 Old code answers questions, but not all of them
-https://rdmueller.github.io/from-spec-to-feature/?lang=en&from=857
+## 14:18 Old code answers questions, but not all of them
+https://rdmueller.github.io/from-spec-to-feature/?lang=en&from=858
 
 And if the code is already there, and nobody ever wrote a spec? Then you go backwards. The model questions the code. Five root questions: about the problem, the specification, the architecture, the quality goals and the risks. It breaks each one down until a single place in the code can answer it. Then the answer is there, with file and line. Or it is not in the code. Then the question stays open, and next to it stands whom you have to ask. In an experiment with 13,000 lines of Go, eleven questions were left for humans. With the answers, the gap to the real documentation was closed. To begin with, less is enough. Before you change old code, write tests that pin down what it does today. That has a name, too: characterization tests, according to Michael Feathers. And does the model now stick to all of this?
 
-## 15:21 The model is a noisy channel
-https://rdmueller.github.io/from-spec-to-feature/?lang=en&from=921
+## 15:22 The model is a noisy channel
+https://rdmueller.github.io/from-spec-to-feature/?lang=en&from=922
 
 Mostly. Because, three: it makes mistakes. Sixty programs knew our rule: only the warden releases the saw. 45 stick to it. Fifteen put it back on the shelf after service, unchecked. But it is getting better: Mistral's large model from October kept the rule in one of six programs, the small one from December in all six. The problem is older than any language model. In 1948, Claude Shannon draws it: a message goes through a channel, and the channel is noisy. His second theorem says: it can still arrive almost free of errors, if you send enough redundancy along. At JavaLand 2026, Ingo Eichhorst applied this picture to language models. The model is the channel, and it is not deterministic. From this follows Eichhorst's Principle: build in the error correction, and an unreliable channel becomes a reliable one.
 
-## 16:27 Redundancy beats noise, up to a limit
-https://rdmueller.github.io/from-spec-to-feature/?lang=en&from=987
+## 16:28 Redundancy beats noise, up to a limit
+https://rdmueller.github.io/from-spec-to-feature/?lang=en&from=988
 
 Let us send our rule through such a channel. We send the sentence “a return is not completion”, bit by bit. If five in a hundred bits flip, you can hardly read it. Now we send every bit seven times, and the majority wins. It arrives. If we turn up the noise, at some point even that no longer helps. Shannon found this limit as well: every channel can only carry so much. For us, that means: when it gets too much for the model, a longer prompt is no help. A smaller task is.
 
-## 17:07 Every check catches a different kind of error
-https://rdmueller.github.io/from-spec-to-feature/?lang=en&from=1027
+## 17:08 Every check catches a different kind of error
+https://rdmueller.github.io/from-spec-to-feature/?lang=en&from=1028
 
 Shannon's channel is a picture for us, not a proof. Real noise is random, so repeating helps. But one of the ten models made the mistake in every single run. Then it does not help to ask the same thing three times. So in software, redundancy means: check on several levels. The compiler finds what is not Java. The test finds what breaks a rule, even our fifteen saws. The review finds what the tests are missing. In a fresh session, with a different model, because it is easy to overlook your own mistakes. You don't have to explain how to review: Fagan Inspection and OWASP Top 10. Two names are enough.
 
-## 17:55 A third of the checks come for free
-https://rdmueller.github.io/from-spec-to-feature/?lang=en&from=1075
+## 17:57 A third of the checks come for free
+https://rdmueller.github.io/from-spec-to-feature/?lang=en&from=1077
 
 Compiler, test, review. Are these three enough? There are many more. Everything that keeps the model on track is called the harness, like the one on a horse. Ralf's Harness Coverage Wheel counts 71 checks in nine groups, from the build through security and data to the docs. The best part: 25 of them you only switch on. Compiler warnings, the search for passwords in the code, a link checker. They cost next to nothing, and they never get tired. So never let the model look for what a tool finds for free. Fifteen more you adapt, the linter, for example. And 31 only your project can write: tests, architecture rules, a threat model. Only one thing none of them can do: find the rule that nobody wrote down.
 
-## 18:51 The worst answer decides
-https://rdmueller.github.io/from-spec-to-feature/?lang=en&from=1131
+## 18:52 The worst answer decides
+https://rdmueller.github.io/from-spec-to-feature/?lang=en&from=1132
 
 And how many of them do you need? That depends on what can go wrong. Ralf's Vibe-Coding Risk Radar asks five questions: What kind of code is it? In which language? Where does it run? Which data does it see? And what breaks if it is wrong? That gives you a tier from one to four. The worst answer counts, not the average. A build script for in-house use: tier one. A short prompt will do, a spec would be a waste. Lending out books: tier two. And the same program for chainsaws? Tier four. The same code, the same language, the same data. Only now, somebody can get hurt. Where is your code?
 
-## 19:40 Green tests do not mean done
-https://rdmueller.github.io/from-spec-to-feature/?lang=en&from=1180
+## 19:42 Green tests do not mean done
+https://rdmueller.github.io/from-spec-to-feature/?lang=en&from=1182
 
 Is a review worth it when all tests are green? We tried it on a small program for this talk, every round in a fresh session. Round one: all tests green, and still eight findings. Round two: all fixed, nine new ones. Round three: still five. And the only major one was no longer in the code, but in our spec. So done does not mean: no findings. Done means: every finding fixed or answered. So you may say no, if you give a reason. And when only trifles are left, stop.
 
-## 20:21 The loop improves the next runs, too
-https://rdmueller.github.io/from-spec-to-feature/?lang=en&from=1221
+## 20:22 The loop improves the next runs, too
+https://rdmueller.github.io/from-spec-to-feature/?lang=en&from=1222
 
 So a finding can improve more than the code: it improves the rule. Ralf had a model write down the architecture of somebody else's program, 43,000 lines of Python, and other models checked it. Fourth run: the verdict is red, because the chapter on quality is almost empty. So one line is added to the contract. Fifth run: the same chapter, green. A better prompt improves one run. A correction loop improves the next ones, too.
 
-## 20:56 Sign and speed camera have to match
-https://rdmueller.github.io/from-spec-to-feature/?lang=en&from=1256
+## 20:57 Sign and speed camera have to match
+https://rdmueller.github.io/from-spec-to-feature/?lang=en&from=1257
 
 That gives you two levers, and you find them on every road. The sign says what the rule is. The speed camera checks whether anyone sticks to it. Sometimes you don't need the sign at all: what the model does right on its own, you don't have to tell it. But if you put up both, they have to mean the same thing. The sign says: indent with tabs. The camera wants spaces. We tried it five times, and five times the model stopped in front of the camera and asked which one applies. So count how often it flashes. If it flashes all the time, the two don't match. If it never flashes, see whether you can do without the sign.
 
-## 21:43 Every loop has a correction radius
-https://rdmueller.github.io/from-spec-to-feature/?lang=en&from=1303
+## 21:44 Every loop has a correction radius
+https://rdmueller.github.io/from-spec-to-feature/?lang=en&from=1304
 
 And when do you have to step in yourself? If the agent is only a little off, let it run. With tests and review, it finds its own way back. If it is too far off, every round makes it worse. You can tell when it starts repairing its own repair. Then stop it, and aim again. And the smaller the task, the closer the start is to the target, and the longer you can leave it alone.
 
-## 22:12 Everything checked, and still wrong
-https://rdmueller.github.io/from-spec-to-feature/?lang=en&from=1332
+## 22:13 Everything checked, and still wrong
+https://rdmueller.github.io/from-spec-to-feature/?lang=en&from=1333
 
 Names, rules, checks: the storm has turned into a calm line. Are we done? Back to the club. The saw has been inspected and is on the shelf. The next member takes it home. He has never held a chainsaw in his life. Not one of the thirty programs asks him about it. Because our four sentences say nothing about it. Everything is green, every rule is met. A check only finds what breaks our rules, and not the rule we forgot. The line is calm. It just misses the target.
 
-## 22:50 The purpose finds the missing rule, if you ask
-https://rdmueller.github.io/from-spec-to-feature/?lang=en&from=1370
+## 22:52 The purpose finds the missing rule, if you ask
+https://rdmueller.github.io/from-spec-to-feature/?lang=en&from=1372
 
 So we ask the model: which rule is missing? Thirty answers, and all of them talk about damage, deposits and holds. Not one mentions training. Then we tell it what our rules are for. Purpose: nobody gets hurt. Not a word about saws or courses. The same question once more. And now all thirty demand: only people who can prove that they know how to use it may borrow the saw. But you have to ask. If it starts building right away, then even with the rules and the purpose, only three programs in thirty demand training. Avraham Poupko draws a line between purpose and task. You can delegate the task. Not the purpose. The human sets the direction, the model carries it out.
 
-## 23:44 The model can ask, only you can answer
-https://rdmueller.github.io/from-spec-to-feature/?lang=en&from=1424
+## 23:46 The model can ask, only you can answer
+https://rdmueller.github.io/from-spec-to-feature/?lang=en&from=1426
 
 Do you have to find the gap afterwards? No. Turn the conversation around. Do not write the spec alone, but let the model question you before anything gets built. Interview me until you can write the spec. At most three questions at a time. That is the Socratic method, and it is the oldest name in this film. We ran fifteen interviews like this. That the warden has to inspect came out in fourteen of them. And nine times, the model asked by itself who may borrow the chainsaw at all. With the purpose on top, all fifteen asked, and in the very first round. This is where the chart from the beginning comes from: a requirement in which every question is already answered. The model can ask the questions. Only you have the answers.
 
-## 24:40 What stays
-https://rdmueller.github.io/from-spec-to-feature/?lang=en&from=1480
+## 24:41 What stays
+https://rdmueller.github.io/from-spec-to-feature/?lang=en&from=1481
 
 And the boats? They drift on. By the time of the talk, they will probably be different ones. Below, all is calm. So is Spec-Driven Development dead? The framework, maybe. The spec is not: somebody has to say what they want, and what for. Three things you can do on Monday. Replace one long explanation with a name. Write down one word that means something else to you than to everybody else. And build a check for the mistake that has already happened twice. At the very top goes one sentence: what it is all for. The next model will do many things better. But it only knows about you what you write down. The list of anchors and the project file are yours to take. The real Ralf will tell you the rest. Unless something changes before then. And this time for real: thank you for your attention. That was the talk.

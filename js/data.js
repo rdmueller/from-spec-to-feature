@@ -55,7 +55,7 @@ export const CONTRACTS = [
   ['code-quality', 23, 65, null, 59, 33, 33],
 ];
 
-// are the results better? id, without / with the names of the anchors only / with the contract, and the chance of such a difference if the contract did nothing
+// does a contract add content, too? id, without / with the names of the anchors only / with the contract, and the chance of such a difference if the contract did nothing
 export const OUTCOMES = [
   ['found', 14.8, 15.2, 15.6, 0.05],
   ['facts', 11.1, 12, 11.7, 0.58],

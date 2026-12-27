@@ -90,82 +90,82 @@ https://rdmueller.github.io/from-spec-to-feature/?lang=de&from=746
 
 Die Contracts kommen in die eine Datei, die vorhin übrig blieb. Sie heißt CLAUDE.md oder AGENTS.md und liegt ganz oben im Projekt. Schreib sie am besten auf Englisch: Auf Deutsch braucht Claude für denselben Text gut die Hälfte mehr Token. Die Spec liegt daneben, denn sie gilt nur für dieses Projekt. Beides liegt im Repository, und wer es klont, arbeitet mit denselben Regeln. Die Datei sagt auch, was fertig heißt: Tests grün, Befunde geklärt, Doku aktuell.
 
-## 13:04 Ein Contract macht es nicht besser, sondern eures
+## 13:04 Besser heißt: Es passt zu euch
 https://rdmueller.github.io/from-spec-to-feature/?lang=de&from=784
 
-Lohnt sich so eine Datei? Eine Studie von 2026 sagt: Im Schnitt werden die Ergebnisse nicht besser, nur ein Fünftel teurer. Wir haben etwas anderes gefragt: Kommt heraus, was ihr verlangt? Bitte das Modell um eine Architektur, und sie erfüllt vier Prozent vom Architektur-Contract. Nennst du die Anker dazu, sind es 61. Die Kapitel von arc42 und die ADRs kommen jetzt jedes Mal. Diagramme gibt es auch, nur nie in PlantUML. Dass ihr es so wollt, steht in keinem Buch. Mit dem ganzen Contract sind es 99. Besser wird die Architektur dadurch nicht. Aber sie wird eure. In die Datei gehören also Namen, wo es Namen gibt, und ganze Sätze nur für das, was kein Modell wissen kann.
+Lohnt sich so eine Datei? Eine Studie von 2026 sagt: Im Schnitt löst das Modell damit nicht mehr Aufgaben, es kostet nur ein Fünftel mehr. Wir haben etwas anderes gefragt: Kommt heraus, was ihr verlangt? Bitte das Modell um eine Architektur, und sie erfüllt vier Prozent vom Architektur-Contract. Nennst du die Anker dazu, sind es 61. Die Kapitel von arc42 und die ADRs kommen jetzt jedes Mal. Diagramme gibt es auch, nur nie in PlantUML. Dass ihr es so wollt, steht in keinem Buch. Mit dem ganzen Contract sind es 99. Mehr Inhalt hat die Architektur dadurch nicht. Besser ist sie trotzdem: Sie passt zu euch. In die Datei gehören also Namen, wo es Namen gibt, und ganze Sätze nur für das, was kein Modell wissen kann.
 
-## 14:03 Jeder Schritt hat einen Namen
-https://rdmueller.github.io/from-spec-to-feature/?lang=de&from=843
+## 14:06 Jeder Schritt hat einen Namen
+https://rdmueller.github.io/from-spec-to-feature/?lang=de&from=846
 
 Das war ein einziger Use Case. Ein ganzes System geht denselben Weg, und jeder Schritt darauf hat einen Namen. Erst die Anforderungen: offene Fragen klären, ein PRD, Use Cases. Dann die Architektur: arc42, und jede Entscheidung als ADR. Dann das Backlog: kleine Stories, die sich einzeln ausliefern lassen. Dann die Umsetzung, Story für Story, der Test zuerst. Und dann die Prüfung: Review, Security, ausprobieren. Was dabei auffällt, geht zurück in die Spec. Sonst stimmt sie bald nicht mehr. Zwanzig Namen stehen jetzt da, und kein Framework. Das trägt auch, wenn es größer wird. Ralfs Open-Source-Projekt Bausteinsicht ist diesen Weg gegangen: acht Use Cases, zwölf Architekturentscheidungen, 34.000 Zeilen Go.
 
-## 15:03 Alter Code beantwortet Fragen, aber nicht alle
-https://rdmueller.github.io/from-spec-to-feature/?lang=de&from=903
+## 15:05 Alter Code beantwortet Fragen, aber nicht alle
+https://rdmueller.github.io/from-spec-to-feature/?lang=de&from=905
 
 Und wenn der Code schon da ist, und eine Spec hat nie jemand geschrieben? Dann geht es rückwärts. Das Modell befragt den Code. Fünf Wurzelfragen: nach dem Problem, der Spezifikation, der Architektur, den Qualitätszielen und den Risiken. Jede zerlegt es weiter, bis eine einzige Stelle im Code sie beantworten kann. Dann steht die Antwort da, mit Datei und Zeile. Oder sie steht nicht im Code. Dann bleibt die Frage offen, und daneben steht, wen du fragen musst. In einem Experiment mit 13.000 Zeilen Go blieben elf Fragen an Menschen. Mit den Antworten war die Lücke zur echten Dokumentation geschlossen. Für den Anfang reicht weniger. Bevor du alten Code änderst, halte in Tests fest, was er heute tut. Auch das hat einen Namen: Characterization Tests, nach Michael Feathers. Und hält sich das Modell nun an all das?
 
-## 16:08 Das Modell ist ein verrauschter Kanal
-https://rdmueller.github.io/from-spec-to-feature/?lang=de&from=968
+## 16:10 Das Modell ist ein verrauschter Kanal
+https://rdmueller.github.io/from-spec-to-feature/?lang=de&from=970
 
 Meistens. Denn drittens: Es macht Fehler. Sechzig Programme kannten unsere Regel: Nur der Werkstattwart gibt die Säge frei. 45 halten sich daran. Fünfzehn stellen sie nach der Wartung ungeprüft ins Regal. Es werden aber weniger: Das große Modell von Mistral aus dem Oktober hielt die Regel in einem von sechs Programmen, das kleine vom Dezember in allen sechs. Das Problem ist älter als jedes Sprachmodell. 1948 zeichnet es Claude Shannon: Eine Nachricht geht durch einen Kanal, und der Kanal rauscht. Sein zweites Theorem besagt: Sie kann trotzdem fast fehlerfrei ankommen, wenn man genug Redundanz mitschickt. Ingo Eichhorst hat dieses Bild auf der JavaLand 2026 auf Sprachmodelle übertragen. Das Modell ist der Kanal, und er ist nicht deterministisch. Daraus folgt das Eichhorst-Prinzip: Bau die Fehlerkorrektur mit ein, und aus dem unzuverlässigen Kanal wird ein verlässlicher.
 
-## 17:16 Redundanz schlägt Rauschen, bis zu einer Grenze
-https://rdmueller.github.io/from-spec-to-feature/?lang=de&from=1036
+## 17:19 Redundanz schlägt Rauschen, bis zu einer Grenze
+https://rdmueller.github.io/from-spec-to-feature/?lang=de&from=1039
 
 Schicken wir unsere Regel einmal durch so einen Kanal. Wir senden den Satz „Zurück heißt nicht fertig“, Bit für Bit. Kippen fünf von hundert Bits, ist sie kaum noch zu lesen. Jetzt schicken wir jedes Bit siebenmal, und die Mehrheit gilt. Sie kommt an. Drehen wir das Rauschen auf, hilft irgendwann auch das nicht mehr. Diese Grenze hat Shannon ebenfalls gefunden: Jeder Kanal trägt nur so viel. Für uns heißt das: Wird es dem Modell zu viel, hilft kein längerer Prompt, sondern eine kleinere Aufgabe.
 
-## 17:55 Jede Prüfung fängt eine andere Art von Fehler
-https://rdmueller.github.io/from-spec-to-feature/?lang=de&from=1075
+## 17:58 Jede Prüfung fängt eine andere Art von Fehler
+https://rdmueller.github.io/from-spec-to-feature/?lang=de&from=1078
 
 Shannons Kanal ist für uns ein Bild, kein Beweis. Echtes Rauschen ist Zufall, da hilft Wiederholen. Aber eines der zehn Modelle machte den Fehler in jedem einzelnen Lauf. Dreimal dasselbe zu fragen hilft dann nicht. In der Software heißt Redundanz deshalb: auf mehreren Ebenen prüfen. Der Compiler findet, was kein Java ist. Der Test findet, was eine Regel verletzt, auch unsere fünfzehn Sägen. Das Review findet, was in den Tests fehlt. Und zwar in einer frischen Session, mit einem anderen Modell, denn die eigenen Fehler übersieht man leicht. Wie ein Review geht, musst du nicht erklären: Fagan Inspection und OWASP Top 10. Zwei Namen genügen.
 
-## 18:47 Ein Drittel der Prüfungen gibt es geschenkt
-https://rdmueller.github.io/from-spec-to-feature/?lang=de&from=1127
+## 18:50 Ein Drittel der Prüfungen gibt es geschenkt
+https://rdmueller.github.io/from-spec-to-feature/?lang=de&from=1130
 
 Compiler, Test, Review. Reichen diese drei? Es gibt viel mehr. Alles, was das Modell in der Spur hält, nennt man Harness, wie das Geschirr beim Pferd. Ralfs Harness Coverage Wheel zählt 71 Prüfungen in neun Gruppen, vom Build über Security und Daten bis zur Doku. Das Beste daran: 25 schaltest du nur ein. Compiler-Warnungen, die Suche nach Passwörtern im Code, einen Link-Checker. Sie kosten fast nichts, und sie werden nicht müde. Lass also nie das Modell suchen, was ein Werkzeug umsonst findet. Fünfzehn weitere passt du an, etwa den Linter. Und 31 kann nur dein Projekt schreiben: Tests, Architekturregeln, ein Threat Model. Nur eines kann keine einzige davon: die Regel finden, die niemand aufgeschrieben hat.
 
-## 19:45 Die schlimmste Antwort entscheidet
-https://rdmueller.github.io/from-spec-to-feature/?lang=de&from=1185
+## 19:47 Die schlimmste Antwort entscheidet
+https://rdmueller.github.io/from-spec-to-feature/?lang=de&from=1187
 
 Und wie viele davon brauchst du? Das hängt davon ab, was schiefgehen kann. Ralfs Vibe-Coding Risk Radar stellt dafür fünf Fragen: Was für Code ist das? In welcher Sprache? Wo läuft er? Welche Daten sieht er? Und was geht kaputt, wenn er falsch ist? Daraus wird eine Stufe von eins bis vier. Es zählt die schlimmste Antwort, nicht der Durchschnitt. Ein Build-Skript fürs eigene Haus: Stufe eins. Da reicht ein kurzer Prompt, eine Spec wäre verschwendet. Die Ausleihe für Bücher: Stufe zwei. Und dieselbe Ausleihe für Kettensägen? Stufe vier. Derselbe Code, dieselbe Sprache, dieselben Daten. Nur kann sich jetzt jemand verletzen. Wo steht dein Code?
 
-## 20:37 Grüne Tests heißen noch nicht fertig
-https://rdmueller.github.io/from-spec-to-feature/?lang=de&from=1237
+## 20:40 Grüne Tests heißen noch nicht fertig
+https://rdmueller.github.io/from-spec-to-feature/?lang=de&from=1240
 
 Lohnt sich ein Review, wenn alle Tests grün sind? Wir haben es an einem kleinen Programm für diesen Vortrag probiert, jede Runde in einer frischen Session. Erste Runde: alle Tests grün, und trotzdem acht Befunde. Zweite Runde: alles behoben, neun neue. Dritte Runde: noch fünf. Und der einzige schwere steckte nicht mehr im Code, sondern in unserer Spec. Fertig heißt deshalb nicht: kein Befund. Fertig heißt: jeder Befund behoben oder beantwortet. Du darfst also auch Nein sagen, wenn du es begründest. Und kommen nur noch Kleinigkeiten, hör auf.
 
-## 21:21 Die Schleife verbessert auch die nächsten Läufe
-https://rdmueller.github.io/from-spec-to-feature/?lang=de&from=1281
+## 21:24 Die Schleife verbessert auch die nächsten Läufe
+https://rdmueller.github.io/from-spec-to-feature/?lang=de&from=1284
 
 Ein Befund kann also mehr verbessern als den Code: Er verbessert die Regel. Ralf ließ ein Modell die Architektur eines fremden Programms aufschreiben, 43.000 Zeilen Python, und andere Modelle haben sie geprüft. Vierter Lauf: Das Urteil ist rot, denn das Kapitel über die Qualität ist fast leer. Also kommt eine Zeile in den Contract. Fünfter Lauf: dasselbe Kapitel, grün. Ein besserer Prompt verbessert einen Lauf. Eine Korrekturschleife verbessert auch die nächsten.
 
-## 21:58 Schild und Blitzer müssen zusammenpassen
-https://rdmueller.github.io/from-spec-to-feature/?lang=de&from=1318
+## 22:00 Schild und Blitzer müssen zusammenpassen
+https://rdmueller.github.io/from-spec-to-feature/?lang=de&from=1320
 
 Damit hast du zwei Hebel, und sie stehen an jeder Straße. Das Schild sagt, was gilt. Der Blitzer prüft, ob sich jemand daran hält. Manchmal brauchst du das Schild gar nicht: Was das Modell von selbst richtig macht, musst du ihm nicht sagen. Stellst du aber beide auf, müssen sie dasselbe meinen. Auf dem Schild steht: Einrücken mit Tabs. Der Blitzer verlangt Leerzeichen. Fünfmal haben wir das ausprobiert, und fünfmal blieb das Modell vor dem Blitzer stehen und fragte, was nun gilt. Zähl deshalb mit, wie oft es blitzt. Blitzt es ständig, passen die beiden nicht zusammen. Blitzt es nie, probier, ob es auch ohne Schild geht.
 
-## 22:47 Jede Schleife hat einen Korrekturradius
-https://rdmueller.github.io/from-spec-to-feature/?lang=de&from=1367
+## 22:49 Jede Schleife hat einen Korrekturradius
+https://rdmueller.github.io/from-spec-to-feature/?lang=de&from=1369
 
 Und wann musst du selbst eingreifen? Liegt der Agent nur ein Stück daneben, lass ihn laufen. Mit Tests und Review findet er allein zurück. Liegt er zu weit daneben, macht es jede Runde schlimmer. Du erkennst es daran, dass er seine eigene Reparatur repariert. Dann halt ihn an, und ziel neu. Und je kleiner die Aufgabe, desto näher liegt der Start am Ziel, und desto länger darfst du ihn allein lassen.
 
-## 23:18 Alles geprüft, und trotzdem falsch
-https://rdmueller.github.io/from-spec-to-feature/?lang=de&from=1398
+## 23:21 Alles geprüft, und trotzdem falsch
+https://rdmueller.github.io/from-spec-to-feature/?lang=de&from=1401
 
 Namen, Regeln, Prüfungen: Aus dem Sturm ist eine ruhige Linie geworden. Sind wir fertig? Zurück in den Verein. Die Säge ist geprüft und steht im Regal. Der Nächste nimmt sie mit. Er hatte noch nie eine Kettensäge in der Hand. Keines der dreißig Programme fragt ihn danach. Denn in unseren vier Sätzen steht davon nichts. Alles ist grün, jede Regel ist erfüllt. Eine Prüfung findet eben nur, was gegen unsere Regeln verstößt, und nicht die Regel, die uns fehlt. Die Linie ist ruhig. Nur führt sie am Ziel vorbei.
 
-## 23:58 Der Zweck findet die fehlende Regel, wenn du fragst
-https://rdmueller.github.io/from-spec-to-feature/?lang=de&from=1438
+## 24:01 Der Zweck findet die fehlende Regel, wenn du fragst
+https://rdmueller.github.io/from-spec-to-feature/?lang=de&from=1441
 
 Also fragen wir das Modell: Welche Regel fehlt? Dreißig Antworten, und alle reden über Schäden, Pfand und Vormerkungen. Von einer Einweisung spricht keine. Dann verraten wir ihm, wozu es unsere Regeln gibt. Purpose: nobody gets hurt. Niemand soll sich verletzen. Von Sägen oder Kursen kein Wort. Dieselbe Frage noch einmal. Und jetzt verlangen alle dreißig: Nur wer nachweislich damit umgehen kann, darf die Säge ausleihen. Fragen musst du aber. Baut es gleich los, verlangen auch mit Regeln und Zweck nur drei von dreißig Programmen eine Einweisung. Avraham Poupko unterscheidet Purpose und Task. Die Aufgabe kannst du abgeben. Das Wozu nicht. Der Mensch gibt die Richtung, das Modell führt aus.
 
-## 24:58 Das Modell stellt die Fragen, die Antworten hast nur du
-https://rdmueller.github.io/from-spec-to-feature/?lang=de&from=1498
+## 25:01 Das Modell stellt die Fragen, die Antworten hast nur du
+https://rdmueller.github.io/from-spec-to-feature/?lang=de&from=1501
 
 Musst du die Lücke erst hinterher finden? Nein. Dreh das Gespräch um. Schreib die Spec nicht allein, sondern lass dich ausfragen, bevor etwas gebaut wird. Interview me until you can write the spec. Höchstens drei Fragen auf einmal. Das ist die sokratische Methode, und das ist der älteste Name in diesem Film. Wir haben fünfzehn solche Interviews geführt. Dass der Werkstattwart prüfen muss, kam in vierzehn davon heraus. Und neunmal fragte das Modell von selbst, wer die Kettensäge überhaupt ausleihen darf. Stand der Zweck dabei, fragten alle fünfzehn, und zwar gleich in der ersten Runde. So entsteht die Seekarte vom Anfang: eine Anforderung, in der jede Frage schon beantwortet ist. Die Fragen kann das Modell stellen. Die Antworten hast nur du.
 
-## 25:56 Was bleibt
-https://rdmueller.github.io/from-spec-to-feature/?lang=de&from=1556
+## 25:59 Was bleibt
+https://rdmueller.github.io/from-spec-to-feature/?lang=de&from=1559
 
 Und die Boote? Die treiben weiter. Bis zum Vortrag sind es vermutlich andere. Darunter bleibt es ruhig. Ist Spec-Driven Development also tot? Das Framework vielleicht. Die Spec nicht: Einer muss ja sagen, was er will und wozu. Drei Dinge kannst du am Montag tun. Ersetz eine lange Erklärung durch einen Namen. Schreib ein Wort auf, das bei euch etwas anderes heißt als überall. Und bau eine Prüfung für den Fehler, der schon zweimal kam. Ganz nach oben kommt ein Satz: wozu das Ganze. Das nächste Modell wird vieles besser können. Aber über dich weiß es nur, was du aufschreibst. Die Liste der Anker und die Projektdatei kannst du mitnehmen. Den Rest erzählt der echte Ralf. Falls sich bis dahin nichts ändert. Und diesmal wirklich: Danke für eure Aufmerksamkeit. Das war der Vortrag.

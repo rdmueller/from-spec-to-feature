@@ -95,11 +95,11 @@ code-quality | 65 % |  | 59 % | 33 % | 33 %
 
 On average, “met” rises from 34 to 87 per cent and “always met” from 20 to 79. So what the contract settles becomes reliable. The wording does not: it varies as much with a contract as without. Where we gave only the names of the anchors, the result was 51 per cent, between 23 with nothing and 92 with the whole text. And SOLID, DRY and KISS (code-quality) change nothing we could measure.
 
-This measures whether an answer follows the contract, not whether it is better; the next section asks that. Each contract stood alone before one small task. We refined the counting rules after reading answers. contracts.mjs (https://github.com/rdmueller/from-spec-to-feature/blob/main/evals/contracts.mjs), answers (https://github.com/rdmueller/from-spec-to-feature/tree/main/data/contracts)
+In this talk, better means: the result fits what your team asks for. That is what was measured here. The next section asks whether it has more content as well. Each contract stood alone before one small task. We refined the counting rules after reading answers. contracts.mjs (https://github.com/rdmueller/from-spec-to-feature/blob/main/evals/contracts.mjs), answers (https://github.com/rdmueller/from-spec-to-feature/tree/main/data/contracts)
 
-## Are the results better with a contract?
+## Does a contract add content as well?
 
-Not in our small tasks. A contract makes a result fit, not better. Here we counted content only, never the form a contract demands. The same three models, 13 to 15 runs per condition, nine without a line limit.
+Not in our small tasks. Here we counted content only, never the form a contract demands. We did not measure whether a team works with fewer mistakes and less rework afterwards. The same three models, 13 to 15 runs per condition, nine without a line limit.
 
 On average | Without | Names only | With | Chance
 Review: found of 19 planted defects | 14.8 | 15.2 | 15.6 | 0.05
@@ -279,7 +279,7 @@ On 25 December 2026, the example really went through the workflow. On stage, the
   The workflow this talk builds on. [Spec-Driven Development with Semantic Anchors (https://llm-coding.github.io/Semantic-Anchors/spec-driven-development), Contracts (https://llm-coding.github.io/Semantic-Anchors/contracts)]
   A listener asked about the operations manual when Ralf D. Müller presented the semantic anchors. That is where the term “semantic contract” comes from. The story is his own account. Of the 24 contracts in the catalogue, 23 bundle several anchors, counted in December 2026. [Contracts (https://llm-coding.github.io/Semantic-Anchors/contracts)]
   Context files such as AGENTS.md increased cost by more than 20 per cent on average without generally improving success rates. Files written by developers did better than generated ones. [arXiv 2602.11988 (https://arxiv.org/abs/2602.11988)]
-  4, 61 and 99 per cent: the share of the seven criteria of the architecture contract that an answer meets, with nothing, with the names of the anchors and with the whole text. Three models, five runs each, one small job, measured with the text before the change of 26 December 2026. With the names alone, 15 of 15 answers had the arc42 chapters and an ADR according to Nygard, but none had a diagram in PlantUML; most used Mermaid. In content, the answers with the contract were no better. More on that below. [contracts.mjs (https://github.com/rdmueller/from-spec-to-feature/blob/main/evals/contracts.mjs)]
+  4, 61 and 99 per cent: the share of the seven criteria of the architecture contract that an answer meets, with nothing, with the names of the anchors and with the whole text. Three models, five runs each, one small job, measured with the text before the change of 26 December 2026. With the names alone, 15 of 15 answers had the arc42 chapters and an ADR according to Nygard, but none had a diagram in PlantUML; most used Mermaid. The answers with the contract had no more content. More on that below. [contracts.mjs (https://github.com/rdmueller/from-spec-to-feature/blob/main/evals/contracts.mjs)]
 
 ## Channel and error correction
 

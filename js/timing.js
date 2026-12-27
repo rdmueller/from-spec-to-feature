@@ -3667,132 +3667,132 @@ export const TIMING = {
    ]
   },
   "fit": {
-   "dur": 57.357,
-   "lufs": -22.6,
+   "dur": 60.057,
+   "lufs": -22.7,
    "segs": [
     [
      0,
-     1.695,
+     1.82,
      0
     ],
     [
-     1.695,
-     9.675,
-     2.015
+     1.82,
+     11.095,
+     2.14
     ],
     [
-     9.675,
-     14.655,
-     10.595
+     11.095,
+     16.005,
+     12.015
     ],
     [
-     14.655,
-     20.71,
-     16.075
+     16.005,
+     22.13,
+     17.425
     ],
     [
-     20.71,
-     24.18,
-     22.63
+     22.13,
+     25.525,
+     24.05
     ],
     [
-     24.18,
-     30.39,
-     26.535
+     25.525,
+     31.51,
+     27.88
     ],
     [
-     30.39,
-     37.26,
-     33.245
+     31.51,
+     38.59,
+     34.365
     ],
     [
-     37.26,
-     40.22,
-     40.525
+     38.59,
+     41.605,
+     41.855
     ],
     [
-     40.22,
-     43.025,
-     44.115
+     41.605,
+     44.65,
+     45.5
     ],
     [
-     43.025,
-     44.915,
-     47.325
+     44.65,
+     48.05,
+     48.97
     ],
     [
-     44.915,
-     52.767,
-     49.505
+     48.05,
+     55.327,
+     52.78
     ]
    ],
    "marks": {
     "h": 0,
-    "study": 2.32,
-    "we": 11.08,
-    "a": 16.46,
-    "n": 22.96,
-    "got": 26.995,
-    "miss": 33.575,
-    "c": 40.825,
-    "yours": 44.535,
-    "keep": 49.99,
-    "rest": 53.15
+    "study": 2.56,
+    "we": 12.52,
+    "a": 17.82,
+    "n": 24.32,
+    "got": 28.395,
+    "miss": 34.695,
+    "c": 42.145,
+    "yours": 45.895,
+    "keep": 53.25,
+    "rest": 56.61
    },
    "subs": [
     {
      "t0": 0,
-     "t1": 1.35,
+     "t1": 1.79,
      "text": "Lohnt sich so eine Datei?"
     },
     {
-     "t0": 2.32,
-     "t1": 9.99,
-     "text": "Eine Studie von 2026 sagt: Im Schnitt werden die Ergebnisse nicht besser, nur ein Fünftel teurer."
+     "t0": 2.56,
+     "t1": 12.03,
+     "text": "Eine Studie von 2026 sagt: Im Schnitt löst das Modell damit nicht mehr Aufgaben, es kostet nur ein Fünftel mehr."
     },
     {
-     "t0": 11.08,
-     "t1": 15.31,
+     "t0": 12.52,
+     "t1": 16.51,
      "text": "Wir haben etwas anderes gefragt: Kommt heraus, was ihr verlangt?"
     },
     {
-     "t0": 16.46,
-     "t1": 21.89,
+     "t0": 17.82,
+     "t1": 23.33,
      "text": "Bitte das Modell um eine Architektur, und sie erfüllt vier Prozent vom Architektur-Contract."
     },
     {
-     "t0": 22.96,
-     "t1": 25.75,
+     "t0": 24.32,
+     "t1": 28.345,
      "text": "Nennst du die Anker dazu, sind es 61."
     },
     {
-     "t0": 26.995,
-     "t1": 32.505,
+     "t0": 28.395,
+     "t1": 33.625,
      "text": "Die Kapitel von arc42 und die ADRs kommen jetzt jedes Mal."
     },
     {
-     "t0": 33.575,
-     "t1": 40.775,
+     "t0": 34.695,
+     "t1": 41.245,
      "text": "Diagramme gibt es auch, nur nie in PlantUML. Dass ihr es so wollt, steht in keinem Buch."
     },
     {
-     "t0": 40.825,
-     "t1": 44.445,
+     "t0": 42.145,
+     "t1": 45.805,
      "text": "Mit dem ganzen Contract sind es 99."
     },
     {
-     "t0": 44.535,
-     "t1": 47.57,
-     "text": "Besser wird die Architektur dadurch nicht."
+     "t0": 45.895,
+     "t1": 49.19,
+     "text": "Mehr Inhalt hat die Architektur dadurch nicht."
     },
     {
-     "t0": 47.66,
-     "t1": 49.94,
-     "text": "Aber sie wird eure."
+     "t0": 49.24,
+     "t1": 53.2,
+     "text": "Besser ist sie trotzdem: Sie passt zu euch."
     },
     {
-     "t0": 49.99,
-     "t1": 57.3,
+     "t0": 53.25,
+     "t1": 60,
      "text": "In die Datei gehören also Namen, wo es Namen gibt, und ganze Sätze nur für das, was kein Modell wissen kann."
     }
    ]
@@ -8712,77 +8712,77 @@ export const TIMING = {
    ]
   },
   "fit": {
-   "dur": 50.996,
+   "dur": 52.056,
    "lufs": -22.8,
    "segs": [
     [
      0,
-     1.725,
+     1.72,
      0
     ],
     [
-     1.725,
-     9.34,
-     2.04
+     1.72,
+     9.79,
+     2.035
     ],
     [
-     9.34,
-     13.23,
-     10.255
+     9.79,
+     13.63,
+     10.705
     ],
     [
-     13.23,
-     18.245,
-     14.615
+     13.63,
+     18.535,
+     15.015
     ],
     [
-     18.245,
-     21.77,
-     20.13
+     18.535,
+     21.93,
+     20.42
     ],
     [
-     21.77,
-     26.91,
-     24.115
+     21.93,
+     26.785,
+     24.275
     ],
     [
-     26.91,
-     33.07,
-     29.755
+     26.785,
+     32.645,
+     29.63
     ],
     [
-     33.07,
-     35.87,
-     36.315
+     32.645,
+     35.285,
+     35.89
     ],
     [
-     35.87,
-     38.19,
-     39.725
+     35.285,
+     38.21,
+     39.14
     ],
     [
-     38.19,
-     39.95,
-     42.455
+     38.21,
+     41.07,
+     42.49
     ],
     [
-     39.95,
-     46.446,
-     44.5
+     41.07,
+     47.386,
+     45.74
     ]
    ],
    "marks": {
     "h": 0,
-    "study": 2.395,
-    "we": 10.355,
-    "a": 14.745,
-    "n": 20.205,
-    "got": 24.185,
-    "miss": 29.858,
-    "c": 36.418,
-    "yours": 39.882,
-    "keep": 44.63,
-    "rest": 47.43
+    "study": 2.355,
+    "we": 10.835,
+    "a": 15.145,
+    "n": 20.525,
+    "got": 24.345,
+    "miss": 29.698,
+    "c": 35.965,
+    "yours": 39.188,
+    "keep": 45.87,
+    "rest": 48.59
    },
    "subs": [
     {
@@ -8791,53 +8791,53 @@ export const TIMING = {
      "text": "Is such a file worth it?"
     },
     {
-     "t0": 2.395,
-     "t1": 10.305,
-     "text": "A study from 2026 says: on average, the results get no better, only a fifth more expensive."
+     "t0": 2.355,
+     "t1": 10.785,
+     "text": "A study from 2026 says: on average, the model solves no more tasks with it, it only costs a fifth more."
     },
     {
-     "t0": 10.355,
-     "t1": 14.695,
+     "t0": 10.835,
+     "t1": 15.095,
      "text": "We asked something else: do you get what you asked for?"
     },
     {
-     "t0": 14.745,
-     "t1": 20.155,
+     "t0": 15.145,
+     "t1": 20.475,
      "text": "Ask the model for an architecture, and it meets four per cent of the architecture contract."
     },
     {
-     "t0": 20.205,
-     "t1": 24.135,
+     "t0": 20.525,
+     "t1": 24.295,
      "text": "If you add the names of the anchors, it is sixty-one."
     },
     {
-     "t0": 24.185,
-     "t1": 29.822,
+     "t0": 24.345,
+     "t1": 29.662,
      "text": "The chapters of arc42 and the ADRs now come every time."
     },
     {
-     "t0": 29.858,
-     "t1": 36.382,
+     "t0": 29.698,
+     "t1": 35.915,
      "text": "There are diagrams, too, but never in PlantUML. No book says that you want them that way."
     },
     {
-     "t0": 36.418,
-     "t1": 39.818,
+     "t0": 35.965,
+     "t1": 39.152,
      "text": "With the whole contract, it is ninety-nine."
     },
     {
-     "t0": 39.882,
-     "t1": 42.535,
-     "text": "That does not make the architecture better."
+     "t0": 39.188,
+     "t1": 42.55,
+     "text": "The architecture has no more content that way."
     },
     {
-     "t0": 42.585,
-     "t1": 44.58,
-     "text": "It makes it yours."
+     "t0": 42.6,
+     "t1": 45.82,
+     "text": "It is better all the same: it fits you."
     },
     {
-     "t0": 44.63,
-     "t1": 51.02,
+     "t0": 45.87,
+     "t1": 52.1,
      "text": "So the file takes names where there are names, and full sentences only for what no model can know."
     }
    ]
