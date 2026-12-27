@@ -1,0 +1,6 @@
+// The QR code on the last slide leads to the page To take home. Made once with segno (version 5, error correction level M); one hexadecimal number per row.
+export const TAKE = 'https://rdmueller.github.io/from-spec-to-feature/take-home.html';
+const ROWS = '1fd6238e7f 104c0ef941 17486cd65d 1750550f5d 1753f8335d 105e8a1041 1fd555557f 1d118200 11709102f9 61306df1a cd3eafaac 1b9d7ba2c6 c7189d6cf ca5f5a71a 16656933fc 120ced7274 15cb6452ed 108fd3831a 1fdddd0e04 1e1acc90a6 14442ba2ec 16816c2f30 948a5e63c 1639c3a234 fcf1304f 1f9886df10 24d622f78 35bfa735 18740dd3f6 12b4a510 1fdd782550 104a2e751f 17568651ff 1748db16ea 17465d2146 10434cf65e 1fd07ae2e7'.split(' '), N = ROWS.length;
+export const cells = ROWS.map((h) => BigInt(`0x${h}`).toString(2).padStart(N, '0'));
+// dark on light with the quiet zone of four cells, whatever the slide behind it looks like
+export const qr = (size) => `<svg viewBox="-4 -4 ${N + 8} ${N + 8}" width="${size}" height="${size}" shape-rendering="crispEdges" style="display:block;background:#f6faf9;border-radius:10px"><path fill="#0e2a2f" d="${cells.map((r, y) => [...r.matchAll(/1+/g)].map((m) => `M${m.index} ${y}h${m[0].length}v1h-${m[0].length}z`).join('')).join('')}"/></svg>`;
