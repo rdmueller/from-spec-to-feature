@@ -47,7 +47,7 @@ scene('replay', { theme: 'day', title: { de: 'Der ganze Lauf in dreieinhalb Minu
   frame(s, r) { const t = s.e('go') * PACE; r.ln.forEach((el, i) => show2(el, t > LOG[i][0] ? 1 : 0)); },
   thread(s) { return { pts: [[90, 776], [lerp(91, 1510, clamp((s.e('go') * PACE) / 216)), 776]], w: 10 }; } });
 
-// ------------------------------------------------------------------ two clocks, one crash: the recording of the demo in talk/crash
+// ------------------------------------------------------------------ two clocks, one crash: the recording of the demo in crash
 const PAIR = [['WithoutSpec', 90], ['WithSpec', 820]], moment = (s) => (s.on('up') ? Math.min(RUN.end, RUN.launched + s.e('up')) : s.on('go') ? Math.min(RUN.launched - 0.01, RUN.start + s.e('go')) : RUN.start);
 scene('crash', { theme: 'day', title: { de: 'Nur eine Uhr weiß noch, wann es losging', en: 'Only one clock still knows when the talk began' }, first: { at: 'up', de: 'Was zeigen die Uhren nach einem Absturz?', en: 'What do the clocks show after a crash?' },
   html: (L) => { const de = L === 'de', name = de ? ['ohne Spec', 'mit Spec'] : ['without a spec', 'with the spec']; return `${PAIR.map(([, x], i) => `

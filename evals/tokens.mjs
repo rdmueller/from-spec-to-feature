@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // How many tokens are the semantic contracts, in English and in German, and how many does Claude Code start with?
-//   node talk/evals/tokens.mjs
+//   node evals/tokens.mjs
 // The contracts come from the public catalogue. A text costs what the input grows by when it is added to a tiny prompt.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';

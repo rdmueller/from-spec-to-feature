@@ -1,4 +1,4 @@
-// What the crash demo (talk/crash) printed in a real run on 25 December 2026: seconds, clock, what happened. The slide plays it.
+// What the crash demo (crash) printed in a real run on 25 December 2026: seconds, clock, what happened. The slide plays it.
 export const LOG = `
     0.02  WithoutSpec  process 13267
     0.04  WithSpec     process 13278

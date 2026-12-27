@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Ask the models and store every answer as it came. Answers that exist are kept, so a run can be continued.
-//   node talk/evals/run.mjs lending --models gpt,mistral --prompts L,R --runs 3
+//   node evals/run.mjs lending --models gpt,mistral --prompts L,R --runs 3
 import fs from 'node:fs';
 import path from 'node:path';
 import { EVALS } from './prompts.mjs';

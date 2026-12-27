@@ -11,7 +11,7 @@ const noise = (u, t) => { const x = u * 90 + t * 6, i = Math.floor(x), f = x - i
 
 // ------------------------------------------------------------------ Shannon's figure 1, redrawn
 const BY = 430, BX = [90, 386, 730, 996, 1282], BW = [228, 228, 150, 228, 228];
-// six programs per model knew the rule; how many put the item back on the shelf after its service without an inspection (node talk/evals/score.mjs lending, service)
+// six programs per model knew the rule; how many put the item back on the shelf after its service without an inspection (node evals/score.mjs lending, service)
 const SKIP = ['Haiku', 'Sonnet', 'Opus', 'Astra', 'Sol', 'Large 4', '5 Flash', 'Gemini', 'DeepSeek', 'Qwen'].map((n, i) => [n, 6 - TEN[i].service]), BAD = SKIP.flatMap(([, n]) => Array.from({ length: 6 }, (_, j) => j >= 6 - n));
 const OLDNEW = TEN.flatMap((m, i) => (m.maker === 'Mistral' ? [i] : []));      // the older and the newer model of one vendor
 scene('shannon', { theme: 'deep', 

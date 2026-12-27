@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 // Do contracts lead to better results, or only to results that follow the contract? Nothing here asks for the form a contract demands.
-//   node talk/evals/outcomes.mjs review     [--runs 5] [--side 6]    a review of code with planted defects, then: which of them were found
-//   node talk/evals/outcomes.mjs discovery  [--runs 5] [--conditions A,N,C]   a talk with a client who knows twenty facts, then: which of them reached the requirements
-//   node talk/evals/outcomes.mjs spec                                three models of three vendors build each stored specification of contracts.mjs, then: do the programs behave alike
-//   node talk/evals/outcomes.mjs content                             which points that matter in running the club do the answers of contracts.mjs settle, with and without the limit of lines
-//   node talk/evals/outcomes.mjs pairs      [--judges sonnet,gpt]    stored answers of contracts.mjs side by side, both orders, without saying which one had a contract; --free takes the answers without a limit; --new compares the old wording of a contract (C) with the new one (W)
-//   node talk/evals/outcomes.mjs score                               count everything, stored in data/outcomes/scores.json
+//   node evals/outcomes.mjs review     [--runs 5] [--side 6]    a review of code with planted defects, then: which of them were found
+//   node evals/outcomes.mjs discovery  [--runs 5] [--conditions A,N,C]   a talk with a client who knows twenty facts, then: which of them reached the requirements
+//   node evals/outcomes.mjs spec                                three models of three vendors build each stored specification of contracts.mjs, then: do the programs behave alike
+//   node evals/outcomes.mjs content                             which points that matter in running the club do the answers of contracts.mjs settle, with and without the limit of lines
+//   node evals/outcomes.mjs pairs      [--judges sonnet,gpt]    stored answers of contracts.mjs side by side, both orders, without saying which one had a contract; --free takes the answers without a limit; --new compares the old wording of a contract (C) with the new one (W)
+//   node evals/outcomes.mjs score                               count everything, stored in data/outcomes/scores.json
 // Conditions as in contracts.mjs: A without anything, N with the names of the anchors only, C with the contract, W with its new wording. Answers that exist are kept.
 import fs from 'node:fs';
 import path from 'node:path';

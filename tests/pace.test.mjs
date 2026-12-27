@@ -1,4 +1,4 @@
-// How is the speaker doing for time? Run: node --test talk/tests/*.test.mjs
+// How is the speaker doing for time? Run: node --test tests/*.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { endOf, pace, tempo, typedTime } from '../js/pace.js';

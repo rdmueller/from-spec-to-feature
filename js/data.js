@@ -9,7 +9,7 @@ export const STRIPS = {
   D: ['t170c136', 't188c143', 'c23t171c117', 't181c153t102c174', 't251c200', 't262c223', 't252c171', 't189c132t26c27t55c38t17c26', 't236c182'],
   P: ['c59t114', 'c48t96', 'c65t104', 'c35t29', 'c28t37', 'c28t39', 'c28t35', 'c37t41', 'c43t47'],
 };
-// Ten models, three runs each, in the order of the scene spread: 1 = the test comes first (node talk/evals/score.mjs order)
+// Ten models, three runs each, in the order of the scene spread: 1 = the test comes first (node evals/score.mjs order)
 export const FIRST = { C: '000000000000000000000000000000', B: '111111111111111111111011000011' };
 // The same ten models in the experiments with the library of things. service: of six programs that knew the rule, how many keep it after a service, too.
 // purpose, both: of three programs, how many ask for training when only the purpose is given, or the rules and the purpose. A test compares this with the stored answers.

@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Where do the rules come from? The job from the lending experiment, but the model may ask before it writes anything.
 // A second model plays the client: it knows the four rules of the club, answers only what it is asked, and says so when nobody has thought about something.
-//   node talk/evals/interview.mjs run [--runs 5]
-//   node talk/evals/interview.mjs score        does a question lead to the rule about the return, and does one lead to the missing rule about training?
+//   node evals/interview.mjs run [--runs 5]
+//   node evals/interview.mjs score        does a question lead to the rule about the return, and does one lead to the missing rule about training?
 // The criteria were written down before the first interview.
 import fs from 'node:fs';
 import path from 'node:path';

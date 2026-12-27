@@ -4,7 +4,7 @@
 //   shell   the same model and the same program, but "You are a helpful assistant." and a shell instead of Claude Code's instructions and tools
 //   loop    models of other providers in the loop below: a neutral prompt, one shell, nothing else
 // The README of the project names two rules the job does not mention. Do the agents read it? Do they run the tests, do they write some, without being told?
-//   node talk/evals/harness.mjs [--runs 5]
+//   node evals/harness.mjs [--runs 5]
 import { spawn, execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';

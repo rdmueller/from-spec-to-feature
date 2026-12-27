@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Turn the stored answers into numbers.
-//   node talk/evals/score.mjs order      counted by the rules below, no model involved
-//   node talk/evals/score.mjs lending    each answer is read by a judge (Sonnet 5.6) that has to quote the line; its verdicts are stored in data/lending/verdicts.json
+//   node evals/score.mjs order      counted by the rules below, no model involved
+//   node evals/score.mjs lending    each answer is read by a judge (Sonnet 5.6) that has to quote the line; its verdicts are stored in data/lending/verdicts.json
 import fs from 'node:fs';
 import path from 'node:path';
 import { EVALS } from './prompts.mjs';

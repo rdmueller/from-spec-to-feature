@@ -1,6 +1,6 @@
 // Two more places with depth: the library of things and the road with a sign and a speed camera. Folded paper, like the boats.
 // Everything stands where the pose says, so it can run backwards as well.
-import * as THREE from '../../vendor/three.module.min.js';
+import * as THREE from '../vendor/three.module.min.js';
 import { rand, lerp, ease, clamp } from './engine.js';
 
 const INK = 0x0e2a2f, PAPER = 0xf6faf9, GREY = 0xc3d2cf, TEAL = 0x2f7076, RED = 0xc42a17, STEEL = 0x9db7b8;

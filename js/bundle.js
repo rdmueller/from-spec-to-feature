@@ -2,7 +2,7 @@
 // Every module becomes a data: URL in an import map; fonts and narration are inlined as Base64.
 import { TIMING } from './timing.js';
 
-const TALK = new URL('..', import.meta.url), ROOT = new URL('..', TALK), BASE = 'https://rdmueller.github.io/retro-video-demo-new/talk/';
+const TALK = new URL('..', import.meta.url), ROOT = new URL('..', TALK), BASE = 'https://rdmueller.github.io/from-spec-to-feature/';
 const b64 = (bytes) => { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s); };
 const swap = (s, a, b) => { if (!s.includes(a)) throw new Error(`index.html has no ${a}`); return s.replace(a, () => b); };
 

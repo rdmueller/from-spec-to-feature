@@ -1,6 +1,6 @@
 # The evals behind the talk
 
-Every number in the talk that we measured ourselves comes from here. The prompts are in the code word for word, the answers are in `talk/data` as they came, and the counting can be repeated.
+Every number in the talk that we measured ourselves comes from here. The prompts are in the code word for word, the answers are in `data` as they came, and the counting can be repeated.
 
 | Question | Run it | What came out (26 December 2026) |
 |---|---|---|
@@ -27,11 +27,11 @@ export OPENROUTER_API_KEY=...
 ```
 
 ```bash
-node talk/evals/run.mjs lending --models gpt,mistral5 --prompts L,R --runs 3
+node evals/run.mjs lending --models gpt,mistral5 --prompts L,R --runs 3
 ```
 
 ```bash
-node talk/evals/score.mjs lending
+node evals/score.mjs lending
 ```
 
 `run.mjs` keeps every answer that exists, so a broken run can be continued. For new answers, delete the old ones first. A new model is one line in `models.mjs`.

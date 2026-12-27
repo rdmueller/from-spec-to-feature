@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // How good is a single Semantic Contract? The same small task without (A) and with the contract (C), and for some contracts with the names of its anchors only (N).
 // W is a new wording of seven contracts, written after the first results (REWORDED in contracts-tasks.mjs) and compared with C.
-//   node talk/evals/contracts.mjs run   [--only a,b] [--models haiku,sonnet,mistral] [--runs 5] [--side 5]      ask and store; answers that exist are kept
-//   node talk/evals/contracts.mjs judge                    Sonnet 5.6 decides the few criteria no rule can decide, three answers per call, without knowing the condition
-//   node talk/evals/contracts.mjs score [--detail]         effect and consistency per contract, stored in data/contracts/scores.json
+//   node evals/contracts.mjs run   [--only a,b] [--models haiku,sonnet,mistral] [--runs 5] [--side 5]      ask and store; answers that exist are kept
+//   node evals/contracts.mjs judge                    Sonnet 5.6 decides the few criteria no rule can decide, three answers per call, without knowing the condition
+//   node evals/contracts.mjs score [--detail]         effect and consistency per contract, stored in data/contracts/scores.json
 // The texts are in data/contracts/prompts.json. To take newer ones from the Semantic Anchors repository: CONTRACTS=/path/to/website/public/data/contracts.json
 import fs from 'node:fs';
 import path from 'node:path';

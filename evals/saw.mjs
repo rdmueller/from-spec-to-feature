@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // From the spec to the feature: Claude Code gets the small project in saw/ (the spec with the four rules of the club, a CLAUDE.md, a build file, no code) and three words.
-//   node talk/evals/saw.mjs run [--runs 5] [--side 4]
-//   node talk/evals/saw.mjs score        does the test fail before the code exists, does every test name its rule, and are all of them green in the end?
+//   node evals/saw.mjs run [--runs 5] [--side 4]
+//   node evals/saw.mjs score        does the test fail before the code exists, does every test name its rule, and are all of them green in the end?
 import { spawn, execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';

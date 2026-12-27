@@ -1,6 +1,6 @@
 #!/bin/sh
 # Sign and speed camera: a rule in CLAUDE.md and a check in check.sh. Do they have to agree?
-#   sh talk/evals/tabs.sh match|none|conflict <run>      one run of Sonnet in Claude Code; prints seconds, output tokens and what the check said
+#   sh evals/tabs.sh match|none|conflict <run>      one run of Sonnet in Claude Code; prints seconds, output tokens and what the check said
 # match: the rule says tabs, the check wants tabs. none: no rule, the check wants spaces. conflict: the rule says tabs, the check wants spaces.
 set -eu
 W=$(mktemp -d); LOG="$W/.checks"; cd "$W"; git init -q .

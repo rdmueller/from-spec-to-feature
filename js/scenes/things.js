@@ -97,7 +97,7 @@ scene('gherkin', { theme: 'day', over: true,
     pin(st, r.at[0], [5.0, 1.95, 2.2], s.p('given', 0.4, 0.6) * (1 - s.p('when', 0.3))); pin(st, r.at[1], [-3.75, 1.8, -0.42], s.p('then', 0.4, 1.3) * gone); pin(st, r.at[2], [3.2, 1.95, 1.62], s.p('and', 0.4) * gone); },
   thread(s) { const k = s.p('before', 2.0), idle = ground(s, 0.18, 836); if (k <= 0) return { pts: idle, w: 9 }; const P = idle.map(([x], i) => [x, 660 + gale(i / 159, s.T, 0.12 * (1 - k))]), y = 660; return { pts: P, w: 9, a: 1, more: [0, 1].filter((i) => k > 0.1 + i * 0.4).map((i) => ({ pts: resample([[ST[i], y - 15], [ST[i] + 15, y], [ST[i], y + 15], [ST[i] - 15, y], [ST[i], y - 15]], 40), w: 13 })) }; } });
 
-// ------------------------------------------------------------------ three words, and the example runs: a recorded run of Claude Code (talk/data/saw/sonnet-5.json)
+// ------------------------------------------------------------------ three words, and the example runs: a recorded run of Claude Code (data/saw/sonnet-5.json)
 const JAVA = [['@Test'], ['@DisplayName("', ['BR-1'], ': a returned item is in inspection'], ['              and nobody can borrow it")'], ['void inInspection() {'], ['    var item = returned(1);'], [''], ['    assertEquals(IN_INSPECTION, item.status());'], ['    assertFalse(item.isBorrowableBy("Ada"));'], ['}']];
 const sec = (t) => `0:${String(Math.floor(t)).padStart(2, '0')}`.replace(/^0:(6\d)$/, (_, x) => `1:${String(x - 60).padStart(2, '0')}`);
 scene('build', { theme: 'day', over: true,

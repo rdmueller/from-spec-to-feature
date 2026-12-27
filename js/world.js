@@ -1,6 +1,6 @@
 // The places with depth. Here is the sea: paper boats on the surface, anchors on the sea floor, a lighthouse at night. The others are in places.js.
 // Everything is a function of the pose a scene asks for, so it can run backwards as well.
-import * as THREE from '../../vendor/three.module.min.js';
+import * as THREE from '../vendor/three.module.min.js';
 import { rand, clamp, ease, lerp, water } from './engine.js';
 import { Library, Road } from './places.js';
 

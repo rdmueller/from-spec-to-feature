@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // The contract "Implement Next" asks for steps, not for a text: a branch, the test before the code, commits. One answer without tools cannot show that.
 // So Claude Code does a small job in a small project (harness/), with the contract in CLAUDE.md: A no contract, C the old wording, W the new one.
-//   node talk/evals/agent.mjs run [--runs 5] [--side 6]
-//   node talk/evals/agent.mjs score
+//   node evals/agent.mjs run [--runs 5] [--side 6]
+//   node evals/agent.mjs score
 import { spawn, execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';

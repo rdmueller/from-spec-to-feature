@@ -19,7 +19,7 @@ test('killed and launched again, only the clock with the spec goes on', { skip: 
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'crash-')), jar = path.join(TALK, 'crash', 'crash-demo.jar');
   try {
     assert.equal(spawnSync('jar', ['xf', jar], { cwd: dir }).status, 0); const packed = (d) => fs.readdirSync(path.join(dir, 'src', d)).map((f) => [f, fs.readFileSync(path.join(dir, 'src', d, f), 'utf8')]);
-    for (const d of fs.readdirSync(SRC)) assert.deepEqual(packed(d), files(d), `${d} has changed: run talk/crash/build.sh`);
+    for (const d of fs.readdirSync(SRC)) assert.deepEqual(packed(d), files(d), `${d} has changed: run crash/build.sh`);
     const life = (main, start, ms) => new Promise((done) => { let last = ''; const p = spawn('java', ['-Djava.awt.headless=true', '-cp', jar, `crash.${main}`, path.join(dir, 'saved', 'start')], { stdio: ['pipe', 'pipe', 'ignore'] }); let begun = !start;
       p.stdout.on('data', (x) => { last = String(x).trim().split('\n').at(-1); if (!begun) { begun = true; p.stdin.write('start\n'); } }); setTimeout(() => p.kill('SIGKILL'), ms); p.on('exit', () => done(last)); });
     const [without, withSpec] = await Promise.all(['WithoutSpec', 'WithSpec'].map(async (m) => [await life(m, true, 4000), await life(m, false, 1500)]));
