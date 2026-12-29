@@ -82,6 +82,7 @@ js/stage-clock.js      the clock on the slides, checked against the examples in 
 js/crash-log.js        a recorded run of the crash demo, played by the slide
 crash/                 the crash demo: two answers of the measurement, unchanged, and the window around them
 js/bundle.js           packs the talk into one file, in the browser and in Node
+js/rail.js             the line above the title in the third part: which question is being answered
 js/ask.js              the button for the viewer's own LLM: its prompt and the files it names
 tools/texts.mjs        writes these files to text/
 tools/narrate.mjs      records the narration

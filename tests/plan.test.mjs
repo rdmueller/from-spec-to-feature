@@ -7,6 +7,7 @@ import { NOTES, PLANNED } from '../js/notes.js';
 import { need, needs, plans } from '../js/plan.js';
 import { SCENES, ROWS } from '../js/engine.js';
 import '../js/scenes.js';
+import { QUESTIONS, railOf, asked } from '../js/rail.js';
 
 const LANGS = ['de', 'en'], STAGES = ['long', 'short', 'long-clock', 'short-clock'], take = (id, lang) => { const s = ROWS[id]; return s && parseTake(s[lang]); };
 
@@ -33,3 +34,10 @@ test('a title that asks first is answered by a later cue', () => {
 });
 
 test('every scene on stage has a title and something to click through', () => { for (const id of new Set(STAGES.flatMap((set) => SETS[set]))) for (const lang of LANGS) { assert.ok((ROWS[id] || SCENES[id]).title?.[lang], `${id}: title`); const all = ROWS[id] ? Object.keys(take(id, lang).marks) : EXTRA[id]?.cues || []; assert.ok(all.length, `${id}: cues`); if (!ROWS[id]) for (const c of all) assert.ok(EXTRA[id].say[lang][c], `${id}/${lang}: ${c}`); } });
+
+test('the third part answers one question after the other, in every version', () => {
+  const part = ROWS && Object.values(ROWS).filter((s) => s.ch === 'loop').map((s) => s.id); for (const id of part) assert.ok(railOf(id) >= 0, `${id} answers no question`);
+  for (const set of ['film', ...STAGES]) { const steps = SETS[set].map(railOf).filter((i) => i >= 0); assert.deepEqual(steps, [...steps].sort((a, b) => a - b), set); assert.deepEqual(asked(SETS[set]).flatMap((on, i) => (on ? [i] : [])), [...new Set(steps)], set); }
+  for (const q of QUESTIONS) for (const lang of LANGS) assert.match(q[lang], /\?$/);
+});
+test('the promise of the race is kept in the version for 45 minutes', () => { assert.ok(SETS.short.includes('asks')); assert.ok(PLANNED.short.ask.some((id) => SETS.short.includes(id))); });

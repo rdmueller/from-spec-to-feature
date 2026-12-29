@@ -49,7 +49,7 @@ function drawFilm(t) {
 // ------------------------------------------------------------------ the stage
 const live = {
   set: [], i: 0, done: new Set(), cues: { 0: 0 }, t0: 0, started: 0, entered: 0, speak: null, line: null,
-  open(name) { this.name = version(name); this.set = SETS[this.name]; this.i = 0; this.enter(0); this.started = 0; },
+  open(name) { this.name = version(name); stage.set = this.set = SETS[this.name]; this.i = 0; this.enter(0); this.started = 0; },
   get id() { return this.set[this.i]; },
   auto(c) { return !!(PARSED[this.id]?.[lang].auto.includes(c) || EXTRA[this.id]?.auto?.includes(c)); },
   lines(id = this.id) { return LINES.filter((l) => l.scene === id && sound.has(lang, l.id)); },           // what the machine says in a scene, as long as the room can hear it
@@ -103,7 +103,7 @@ function boot() {
 }
 async function go(what) {
   if (what === 'lang') return switchLang();
-  $('boot').classList.add('hidden'); stage.cover = false; stage.resize(); if (what === 'film') { mode = 'film'; await sound.resume(); $('bar').classList.remove('hidden'); film.t = FROM; film.play(); poke(); return; }
+  $('boot').classList.add('hidden'); stage.cover = false; stage.resize(); if (what === 'film') { mode = 'film'; stage.set = null; await sound.resume(); $('bar').classList.remove('hidden'); film.t = FROM; film.play(); poke(); return; }
   mode = 'stage'; sound.resume().then(tell); $('count').classList.remove('hidden'); live.open(withClock(what, example.on)); document.documentElement.requestFullscreen?.().catch(() => {});
 }
 function home() { FROM = 0; film.pause(); sound.stop(); live.speak = live.line = null; mode = 'boot'; for (const x of ['bar', 'count', 'notes', 'over', 'black', 'ask']) $(x).classList.add('hidden'); $('subs').textContent = ''; $('boot').classList.remove('hidden'); stage.cover = true; stage.resize(); boot(); }
