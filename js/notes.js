@@ -188,7 +188,7 @@ export const NOTES = {
     next: { three: 'Something new every month, something less every month. What do you hold on to?' },
   }, true),
   // ------------------------------------------------------------------ two: it does not know you
-  lib: n(2.5, 1.5, {
+  lib: n(2.5, 2, {
     say: ['Eine der beiden Aufgaben aus deinem Rennen. Dort lag die Seekarte bei, hier nicht.', 'Falsch ist die Lösung nicht: Meldet jemand einen Schaden, sperren die Programme das Gerät. Gemeldet hat nur niemand etwas.'],
     eg: 'Bibliotheken der Dinge gibt es wirklich, vom Bohrhammer bis zum Lötkolben. In jeder heißt „zurück“ etwas anderes.',
     ask: 'Ihr nehmt die Säge zurück. Was macht ihr, bevor sie wieder ins Regal kommt?',
@@ -248,19 +248,19 @@ export const NOTES = {
     next: { build: 'The test is there. So let us go.', file: 'Contracts, rules, examples. Where do they go?' },
     cut: 'Read out the example and leave out the rest.',
   }),
-  build: n(2.5, 2, {
-    say: ['Ein echter Lauf von Sonnet 5.6 in Claude Code, einer von fünf. Alle zehn Läufe, auch die von Haiku, endeten mit grünen Tests.', 'Den Testnamen vorlesen: „BR-1: a returned item is in inspection and nobody can borrow it.“ Das ist wörtlich das Beispiel von eben.', 'Die Zahl unten stammt aus einem anderen Versuch: dasselbe kleine Projekt, zehn Läufe ohne und zehn mit dem Contract „Implement Next“.', 'Ehrlich bleiben: Hier stand in der Projektdatei nur „TDD, London School“, und da kam der Test in neun von zehn Läufen zuerst.'],
+  build: n(2.5, 1.5, {
+    say: ['Ein echter Lauf von Sonnet 5.6 in Claude Code, einer von fünf. Alle zehn Läufe, auch die von Haiku, endeten mit grünen Tests.', 'Den Testnamen vorlesen: „BR-1: a returned item is in inspection and nobody can borrow it.“ Das ist wörtlich das Beispiel von eben.', 'Die Zahl unten stammt aus einem anderen Versuch: dasselbe kleine Projekt, zehn Läufe ohne und zehn mit dem Contract „Implement Next“.', 'Ehrlich bleiben: Hier stand in der Projektdatei nur „TDD, London School“, und da kam der Test in neun von zehn Läufen zuerst.', 'Fehlt danach die Szene mit der Datei, sag es hier: Die Contracts stehen in CLAUDE.md oder AGENTS.md, die Spec liegt daneben. Die Datei nimmst du ins nächste Projekt mit, die Spec nicht.'],
     eg: 'Die ersten roten Tests von Sonnet fielen alle auf einmal um, 17 von 17. Dann stand die Klasse da, und alle waren grün. Der ganze Lauf dauerte gut zwei Minuten.',
     ask: 'Wer lässt das Modell zuerst die Tests schreiben? Und wer sieht nach, ob sie einmal rot waren?',
     you: 'Wann hast du zuletzt einem Agenten nur drei Wörter geschrieben?',
-    next: { file: 'Contracts, Spec, Tests. Wo liegt das alles?' },
+    next: { file: 'Contracts, Spec, Tests. Wo liegt das alles?', fit: 'All das steht in der einen Datei von vorhin. Das kostet Zeit und Tokens. Bringt es etwas?' },
     cut: 'Den Vergleich mit den zehn Läufen weglassen.',
   }, {
-    say: ['A real run of Sonnet 5.6 in Claude Code, one of five. All ten runs, Haiku’s included, ended with green tests.', 'Read out the name of the test: “BR-1: a returned item is in inspection and nobody can borrow it.” Word for word, that is the example from a minute ago.', 'The number at the bottom comes from another experiment: the same small project, ten runs without and ten with the contract “Implement Next”.', 'Be honest: here, the project file only said “TDD, London School”, and the test came first in nine of ten runs.'],
+    say: ['A real run of Sonnet 5.6 in Claude Code, one of five. All ten runs, Haiku’s included, ended with green tests.', 'Read out the name of the test: “BR-1: a returned item is in inspection and nobody can borrow it.” Word for word, that is the example from a minute ago.', 'The number at the bottom comes from another experiment: the same small project, ten runs without and ten with the contract “Implement Next”.', 'Be honest: here, the project file only said “TDD, London School”, and the test came first in nine of ten runs.', 'If the scene with the file is missing after this one, say it here: the contracts are in CLAUDE.md or AGENTS.md, the spec is next to it. You take the file along to the next project, but not the spec.'],
     eg: 'Sonnet’s first red tests all fell over at once, 17 of 17. Then the class was there, and all of them were green. The whole run took a little over two minutes.',
     ask: 'Who lets the model write the tests first? And who checks that they have been red once?',
     you: 'When did you last write only three words to an agent?',
-    next: { file: 'Contracts, spec, tests. Where does all of that live?' },
+    next: { file: 'Contracts, spec, tests. Where does all of that live?', fit: 'All of this is in the one file from before. That costs time and tokens. Is it worth it?' },
     cut: 'Leave out the comparison of the ten runs.',
   }, true),
   file: n(2.5, 1, {
@@ -553,7 +553,7 @@ export const NOTES = {
     next: { purpose: 'Can we find the gap before he starts the engine?' },
     cut: 'Leave out Ariane. Never the pause.',
   }),
-  purpose: n(4, 3, {
+  purpose: n(4, 2.5, {
     say: ['Nur ein Satz kommt dazu, und er nennt keine Regel. Er sagt, wozu es die Regeln gibt.', 'Die stärkste Zahl des Vortrags: 0 von 30, dann 30 von 30. Zehn Modelle, sechs Anbieter.', 'Beim Satz mit der Richtung kommt der Faden ins Ziel. Kurz stehen lassen.', '„Purpose vs. Task“ stammt aus einem Gespräch zwischen Avraham Poupko und dir. Geprägt hat er es.', 'Fehlt danach die Szene mit den Interviews, sag es hier: Darf das Modell vorher fragen, fragen 9 von 15 nach der Einweisung, mit dem Satz zum Zweck alle 15.'],
     eg: 'Die drei Programme mit Einweisung kommen alle von Qwen. Kannte das Modell nur den Zweck und keine Regeln, waren es zwölf von dreißig: Vier Regeln lesen sich, als wären sie vollständig.',
     ask: 'Welcher Satz fehlt in eurem letzten Ticket?',
@@ -568,7 +568,7 @@ export const NOTES = {
     next: { asks: 'Good that we found the gap. Only too late, unfortunately.', close: 'What of this still holds when you change tools?' },
     cut: 'Leave out the example. Never the two numbers.',
   }),
-  asks: n(2.5, 2, {
+  asks: n(2.5, 1.5, {
     say: ['Das ist die Antwort auf „Das wird noch wichtig“ aus dem Rennen: So kommt man zu einer Seekarte.', 'Ein zweites Modell spielte den Kunden. Es kannte die vier Regeln, antwortete nur auf Fragen und sagte sonst: „Darüber haben wir nie nachgedacht.“', 'Nach der Einweisung fragten Opus in 5 von 5 Interviews, Sonnet in 4 von 5, Haiku nie. Mit dem Satz zum Zweck alle, auch Haiku, und immer in der ersten Runde.', 'Das ist die zweite starke Zahl des Schlusses: von 9 auf 15.'],
     eg: 'Sonnet fragte in einem Interview mit Zweck als Erstes: „How could someone get hurt here, and what must the software prevent?“ Das ist die Frage, die in keinem Ticket steht.',
     ask: 'Wer hat sich schon einmal von einem Modell ausfragen lassen?',
@@ -596,9 +596,9 @@ export const NOTES = {
   }),
 };
 // What the plan has time for. The rest of the questions and stories are spares.
-const LONG = { eg: Object.keys(NOTES), ask: ['sea', 'race', 'ab', 'own', 'lib', 'manual', 'case', 'ask', 'crash', 'chan', 'radar', 'layers', 'purpose'], you: ['open', 'who', 'race', 'three', 'name', 'manual', 'file', 'shannon', 'layers', 'found', 'learn', 'wrong', 'purpose'] }, SHORT = { eg: [], ask: ['ask', 'crash'], you: ['purpose'] };
-export const PLANNED = { long: LONG, short: SHORT, 'long-clock': LONG, 'short-clock': { ...SHORT, you: [] } };
-for (const [id, min] of Object.entries({ light: 1.5, rules: 1, purpose: 2 })) NOTES[id].min['short-clock'] = min;      // the clock takes its minutes from here
+const LONG = { eg: Object.keys(NOTES), ask: ['sea', 'race', 'ab', 'own', 'lib', 'manual', 'case', 'ask', 'crash', 'chan', 'radar', 'layers', 'purpose'], you: ['open', 'who', 'race', 'three', 'name', 'manual', 'file', 'shannon', 'layers', 'found', 'learn', 'wrong', 'purpose'] }, SHORT = { eg: [], ask: ['lib'], you: [] };
+export const PLANNED = { long: LONG, short: SHORT, 'long-clock': LONG, 'short-clock': { ...SHORT, ask: ['ask', 'crash'] } };
+for (const [id, min] of Object.entries({ light: 1.5, lib: 1.5, rules: 1, purpose: 2 })) NOTES[id].min['short-clock'] = min;      // the clock takes its minutes from here
 // what the speaker reads besides the points: label and text, in the order of the talk
 export const LABELS = { de: { me: 'Du', machine: 'Maschine', duo: 'Dialog', now: 'Zum Einstieg', eg: 'Beispiel', ask: 'Frage an den Saal', you: 'Dein Erlebnis', idea: 'Idee für ein Erlebnis', next: 'Überleitung', cut: 'Bei Zeitnot', spare: 'Nur mit Luft' }, en: { me: 'You', machine: 'Machine', duo: 'Dialogue', now: 'To begin', eg: 'Example', ask: 'Ask the room', you: 'Your story', idea: 'Idea for a story', next: 'Bridge', cut: 'Short of time', spare: 'Only with time to spare' } };
 export const cutOf = (note, lang, set) => (note.skip ? (lang === 'de' ? `Szene überspringen (O), spart ${String(note.min[set]).replace('.', ',')} Min.` : `Skip the scene (O), saves ${note.min[set]} min.`) : note[lang].cut);
