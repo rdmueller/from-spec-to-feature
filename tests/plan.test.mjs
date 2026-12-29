@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parseTake } from '../js/script.js';
 import { SETS, SLOT, EXTRA, SAY, wordsOf } from '../js/sets.js';
-import { NOTES, PLANNED } from '../js/notes.js';
+import { NOTES, PLANNED, sayOf } from '../js/notes.js';
 import { need, needs, plans } from '../js/plan.js';
 import { SCENES, ROWS } from '../js/engine.js';
 import '../js/scenes.js';
@@ -23,7 +23,7 @@ test('every scene has a bridge to the scene that follows, and to no other', () =
 test('the speaker reads real spelling, and nothing that talks about them', () => {
   for (const s of Object.values(ROWS)) for (const lang of LANGS) {
     const p = take(s.id, lang), sounds = [...s[lang].matchAll(/\[([^|\]]*)\|([^\]]*)\]/g)].filter((m) => m[1] !== m[2]).map((m) => m[2]);
-    for (const c of Object.keys(p.here).filter((x) => !p.auto.includes(x))) { const w = wordsOf(p, s.id, lang, c); for (const x of sounds) assert.ok(!w.includes(x), `${lang}/${s.id}/${c}: ${x}`); if (s.id !== 'who') assert.doesNotMatch(w, /\bRalf\b/, `${lang}/${s.id}/${c}`); }
+    for (const c of Object.keys(p.here).filter((x) => !p.auto.includes(x))) { const w = wordsOf(p, s.id, lang, c); for (const x of sounds) assert.ok(!w.includes(x), `${lang}/${s.id}/${c}: ${x}`); if (s.id !== 'who') assert.doesNotMatch(w, /\bRalf\b/, `${lang}/${s.id}/${c}`); assert.doesNotMatch(w, /\bFilm\b/i, `${lang}/${s.id}/${c}: on stage there is no film`); }
   }
 });
 test('the speaker’s own words belong to cues that exist', () => { for (const [id, all] of Object.entries(SAY)) for (const lang of LANGS) for (const c of Object.keys(all[lang])) assert.ok(c in take(id, lang).here, `${id}/${c}`); });
@@ -41,3 +41,7 @@ test('the third part answers one question after the other, in every version', ()
   for (const q of QUESTIONS) for (const lang of LANGS) assert.match(q[lang], /\?$/);
 });
 test('the promise of the race is kept in the version for 45 minutes', () => { assert.ok(SETS.short.includes('asks')); assert.ok(PLANNED.short.ask.some((id) => SETS.short.includes(id))); });
+test('a point for a missing scene shows up only where that scene is missing', () => {
+  const tied = Object.entries(NOTES).flatMap(([id, n]) => LANGS.flatMap((lang) => n[lang].say.filter((x) => typeof x !== 'string').map(([gone, text]) => [id, lang, gone, text]))); assert.ok(tied.length >= 6);
+  for (const [id, lang, gone, text] of tied) { assert.ok(ROWS[gone], gone); const shown = STAGES.filter((set) => SETS[set].includes(id)).map((set) => [SETS[set].includes(gone), sayOf(NOTES[id][lang], SETS[set]).includes(text)]); for (const [there, says] of shown) assert.equal(says, !there, `${lang}/${id}`); assert.ok(shown.some(([, says]) => says), `${lang}/${id}: nobody would ever read it`); }
+});

@@ -6,6 +6,8 @@
 //   next  the bridge, by the scene that follows     cut   what to drop when time is short
 const blog = (slug, text) => `<a href="https://rdmueller.github.io/pages/blog/${slug}.html" target="_blank" rel="noopener">${text}</a>`;
 const n = (long, short, de, en, skip = false) => ({ min: { long, short, 'long-clock': long, 'short-clock': short, film: 1 }, skip, de, en });
+// A point with a scene in front, ['spread', '…'], only counts in a version without that scene. set: the ids of the version's scenes.
+export const sayOf = (note, set) => note.say.filter((x) => typeof x === 'string' || !set.includes(x[0])).map((x) => (typeof x === 'string' ? x : x[1]));
 export const NOTES = {
   // ------------------------------------------------------------------ what is left to rely on?
   open: n(3, 2, {
@@ -100,14 +102,14 @@ export const NOTES = {
     cut: 'Tell two of the years instead of five.',
   }),
   ab: n(2.5, 1.5, {
-    say: ['Drei Claude-Modelle, je drei Läufe, leere Session, kein Projekt. Der Auftrag: eine kleine Uhr für die Bühne.', 'Der Faden läuft durch den ersten Test jeder Antwort: links Zickzack, rechts fast gerade.', 'Ehrlich bleiben: Gemessen ist die Reihenfolge in der Antwort, nicht die Arbeitsweise dahinter.', 'Fehlt danach die Szene mit den zehn Modellen, sag es hier: 25 von 30 schreiben mit dem Namen zuerst den Test, mit „Best Practices“ keines.'],
+    say: ['Drei Claude-Modelle, je drei Läufe, leere Session, kein Projekt. Der Auftrag: eine kleine Uhr für die Bühne.', 'Der Faden läuft durch den ersten Test jeder Antwort: links Zickzack, rechts fast gerade.', 'Ehrlich bleiben: Gemessen ist die Reihenfolge in der Antwort, nicht die Arbeitsweise dahinter.', ['spread', 'Und nicht nur bei Claude: Zehn Modelle von sechs Anbietern, 25 von 30 Antworten schreiben mit dem Namen zuerst den Test, mit „Best Practices“ keine.']],
     eg: 'Ohne den Namen standen 37 bis 67 Zeilen Code vor dem ersten Test. Mit dem Namen in acht von neun Läufen keine einzige.',
     ask: 'Vor dem Klick raten lassen: Wo steht der erste Test?',
     you: 'Wann hat dir ein Modell erst alles gebaut und die Tests dann passend gemacht?',
     next: { spread: 'Muss es denn dieser Name sein? „Gute Tests“ müsste doch reichen.', own: 'Ob ein Name trägt, prüfst du mit einer Frage: Was verbindest du mit diesem Begriff? Wer gibt mir einen?', light: 'Drei Wörter statt einer langen Erklärung. Was heißt das für die Frameworks?' },
     cut: 'Nur links und rechts vergleichen, die Methode nicht erklären.',
   }, {
-    say: ['Three Claude models, three runs each, empty session, no project. The job: a small clock for the stage.', 'The thread runs through the first test of every answer: zigzag on the left, almost straight on the right.', 'Be honest: what was measured is the order within the answer, not the way of working behind it.', 'If the scene with the ten models is missing after this one, say it here: with the name, 25 of 30 write the test first, with “best practices” not one.'],
+    say: ['Three Claude models, three runs each, empty session, no project. The job: a small clock for the stage.', 'The thread runs through the first test of every answer: zigzag on the left, almost straight on the right.', 'Be honest: what was measured is the order within the answer, not the way of working behind it.', ['spread', 'And not only with Claude: ten models from six vendors, and with the name, 25 of 30 answers write the test first, with “best practices” not one.']],
     eg: 'Without the name, 37 to 67 lines of code came before the first test. With the name, none at all in eight of nine runs.',
     ask: 'Let them guess before you click: where is the first test?',
     you: 'When did a model build everything first and then make the tests fit?',
@@ -249,14 +251,14 @@ export const NOTES = {
     cut: 'Read out the example and leave out the rest.',
   }),
   build: n(2.5, 1.5, {
-    say: ['Ein echter Lauf von Sonnet 5.6 in Claude Code, einer von fünf. Alle zehn Läufe, auch die von Haiku, endeten mit grünen Tests.', 'Den Testnamen vorlesen: „BR-1: a returned item is in inspection and nobody can borrow it.“ Das ist wörtlich das Beispiel von eben.', 'Die Zahl unten stammt aus einem anderen Versuch: dasselbe kleine Projekt, zehn Läufe ohne und zehn mit dem Contract „Implement Next“.', 'Ehrlich bleiben: Hier stand in der Projektdatei nur „TDD, London School“, und da kam der Test in neun von zehn Läufen zuerst.', 'Fehlt danach die Szene mit der Datei, sag es hier: Die Contracts stehen in CLAUDE.md oder AGENTS.md, die Spec liegt daneben. Die Datei nimmst du ins nächste Projekt mit, die Spec nicht.'],
+    say: ['Ein echter Lauf von Sonnet 5.6 in Claude Code, einer von fünf. Alle zehn Läufe, auch die von Haiku, endeten mit grünen Tests.', 'Den Testnamen vorlesen: „BR-1: a returned item is in inspection and nobody can borrow it.“ Das ist wörtlich das Beispiel von eben.', 'Die Zahl unten stammt aus einem anderen Versuch: dasselbe kleine Projekt, zehn Läufe ohne und zehn mit dem Contract „Implement Next“.', 'Ehrlich bleiben: Hier stand in der Projektdatei nur „TDD, London School“, und da kam der Test in neun von zehn Läufen zuerst.', ['file', 'Wohin damit? Die Contracts stehen in CLAUDE.md oder AGENTS.md, die Spec liegt daneben. Die Datei nimmst du ins nächste Projekt mit, die Spec nicht.']],
     eg: 'Die ersten roten Tests von Sonnet fielen alle auf einmal um, 17 von 17. Dann stand die Klasse da, und alle waren grün. Der ganze Lauf dauerte gut zwei Minuten.',
     ask: 'Wer lässt das Modell zuerst die Tests schreiben? Und wer sieht nach, ob sie einmal rot waren?',
     you: 'Wann hast du zuletzt einem Agenten nur drei Wörter geschrieben?',
     next: { file: 'Contracts, Spec, Tests. Wo liegt das alles?', fit: 'All das steht in der einen Datei von vorhin. Das kostet Zeit und Tokens. Bringt es etwas?' },
     cut: 'Den Vergleich mit den zehn Läufen weglassen.',
   }, {
-    say: ['A real run of Sonnet 5.6 in Claude Code, one of five. All ten runs, Haiku’s included, ended with green tests.', 'Read out the name of the test: “BR-1: a returned item is in inspection and nobody can borrow it.” Word for word, that is the example from a minute ago.', 'The number at the bottom comes from another experiment: the same small project, ten runs without and ten with the contract “Implement Next”.', 'Be honest: here, the project file only said “TDD, London School”, and the test came first in nine of ten runs.', 'If the scene with the file is missing after this one, say it here: the contracts are in CLAUDE.md or AGENTS.md, the spec is next to it. You take the file along to the next project, but not the spec.'],
+    say: ['A real run of Sonnet 5.6 in Claude Code, one of five. All ten runs, Haiku’s included, ended with green tests.', 'Read out the name of the test: “BR-1: a returned item is in inspection and nobody can borrow it.” Word for word, that is the example from a minute ago.', 'The number at the bottom comes from another experiment: the same small project, ten runs without and ten with the contract “Implement Next”.', 'Be honest: here, the project file only said “TDD, London School”, and the test came first in nine of ten runs.', ['file', 'Where does it go? The contracts are in CLAUDE.md or AGENTS.md, the spec is next to it. You take the file along to the next project, but not the spec.']],
     eg: 'Sonnet’s first red tests all fell over at once, 17 of 17. Then the class was there, and all of them were green. The whole run took a little over two minutes.',
     ask: 'Who lets the model write the tests first? And who checks that they have been red once?',
     you: 'When did you last write only three words to an agent?',
@@ -554,14 +556,14 @@ export const NOTES = {
     cut: 'Leave out Ariane. Never the pause.',
   }),
   purpose: n(4, 2.5, {
-    say: ['Nur ein Satz kommt dazu, und er nennt keine Regel. Er sagt, wozu es die Regeln gibt.', 'Die stärkste Zahl des Vortrags: 0 von 30, dann 30 von 30. Zehn Modelle, sechs Anbieter.', 'Beim Satz mit der Richtung kommt der Faden ins Ziel. Kurz stehen lassen.', '„Purpose vs. Task“ stammt aus einem Gespräch zwischen Avraham Poupko und dir. Geprägt hat er es.', 'Fehlt danach die Szene mit den Interviews, sag es hier: Darf das Modell vorher fragen, fragen 9 von 15 nach der Einweisung, mit dem Satz zum Zweck alle 15.'],
+    say: ['Nur ein Satz kommt dazu, und er nennt keine Regel. Er sagt, wozu es die Regeln gibt.', 'Die stärkste Zahl des Vortrags: 0 von 30, dann 30 von 30. Zehn Modelle, sechs Anbieter.', 'Beim Satz mit der Richtung kommt der Faden ins Ziel. Kurz stehen lassen.', '„Purpose vs. Task“ stammt aus einem Gespräch zwischen Avraham Poupko und dir. Geprägt hat er es.', ['asks', 'Darf das Modell vorher fragen, fragen 9 von 15 nach der Einweisung, mit dem Satz zum Zweck alle 15.']],
     eg: 'Die drei Programme mit Einweisung kommen alle von Qwen. Kannte das Modell nur den Zweck und keine Regeln, waren es zwölf von dreißig: Vier Regeln lesen sich, als wären sie vollständig.',
     ask: 'Welcher Satz fehlt in eurem letzten Ticket?',
     you: `Dein Auftrag für einen Film über Videospiele: „Make it awesome.“ Der erste war überall 3D, die alten Spiele hast du nicht wiedererkannt. Der zweite erzählte von einem Vater und seiner Tochter. Dann hast du gesagt, worum es dir geht: die Geschichte der Spiele und ihre Technik. Der dritte war der richtige. (<a href="https://rdmueller.github.io/retro-video-demo-new/" target="_blank" rel="noopener">Startseite</a>)`,
     next: { asks: 'Schön, dass wir die Lücke gefunden haben. Nur leider hinterher.', close: 'Was davon gilt noch, wenn ihr das Tool wechselt?' },
     cut: 'Das Beispiel weglassen. Die beiden Zahlen nie.',
   }, {
-    say: ['Only one sentence is added, and it names no rule. It says what the rules are for.', 'The strongest number of the talk: 0 of 30, then 30 of 30. Ten models, six vendors.', 'At the sentence about the direction, the thread reaches the target. Let it stand.', '“Purpose vs. task” comes from a conversation between Avraham Poupko and you. He coined it.', 'If the scene with the interviews is missing after this one, say it here: when the model may ask first, 9 of 15 ask about training, and with the sentence about the purpose all 15.'],
+    say: ['Only one sentence is added, and it names no rule. It says what the rules are for.', 'The strongest number of the talk: 0 of 30, then 30 of 30. Ten models, six vendors.', 'At the sentence about the direction, the thread reaches the target. Let it stand.', '“Purpose vs. task” comes from a conversation between Avraham Poupko and you. He coined it.', ['asks', 'When the model may ask first, 9 of 15 ask about training, and with the sentence about the purpose all 15.']],
     eg: 'All three programs with training come from Qwen. When the model knew only the purpose and no rules, it was twelve in thirty: four rules read as if they were complete.',
     ask: 'Which sentence is missing in your latest ticket?',
     you: `Your prompt for a film about video games: “Make it awesome.” The first one was 3D all over, and you did not recognise the old games. The second told the story of a father and his daughter. Then you said what it was for: the history of the games and their technology. The third one was right. (<a href="https://rdmueller.github.io/retro-video-demo-new/" target="_blank" rel="noopener">start page</a>)`,
