@@ -2,7 +2,7 @@
 import { TITLE, parseTake } from './script.js';
 import { Stage, State, SCENES, ROWS, PARSED, buildTimeline, translate, clamp } from './engine.js';
 import { SETS, SLOT, EXTRA, wordsOf, version, withClock } from './sets.js';
-import { NOTES, LABELS, cutOf, extras } from './notes.js';
+import { NOTES, LABELS, cutOf, extras, sayOf } from './notes.js';
 import { LINES } from './dialog.js';
 import { TIMING } from './timing.js';
 import { endOf, pace, tempo, typedTime } from './pace.js';
@@ -123,7 +123,7 @@ function tell() {                          // notes for the speaker, on the page
   const nextLine = [lead && `${B.now}: ${lead}`, answer && `${B.me}: ${q(answer)}`, duo && `${B.me}: ${q(duo.you[lang])} ▸ ${B.machine}: ${q(parseTake(duo[lang]).shown)}`, name ? (duo ? '' : `${u.next}: ${seg(name)}`) : after ? (first ? '' : `${B.next}: ${n.next?.[after] || ''} → ${titleOf(after)}`) : u.over].filter(Boolean).join('<br>');      // the bridge appears with the last click of the scene
   const row = (k, label, t) => `<dt class="${k}">${label}</dt><dd class="${k}">${t}</dd>`, list = extras(id, lang, live.name), part = (yes) => list.filter((x) => x.planned === yes).map((x) => row(x.k, x.label, x.text)).join(''), cut = cutOf(NOTES[id], lang, live.name);
   const rows = `<dl>${part(true)}${cut ? row('cut', B.cut, cut) : ''}</dl>${part(false) ? `<div class="spare"><i>${B.spare}</i><dl>${part(false)}</dl></div>` : ''}`;
-  const html = (big) => `<div class="tm top"><i>${live.i + 1}/${live.set.length} · ${lang === 'de' ? 'Plan: Minute' : 'plan: minute'} ${min.toLocaleString(lang)}–${(min + here).toLocaleString(lang)}${sound.onStage ? '' : ` · ${u.mute}`}</i><span data-clock></span></div><b>${titleOf(id)}</b><p class="nx">${nextLine}</p><ul>${n.say.map((x) => `<li>${x}</li>`).join('')}</ul>${rows}${big ? `<p class="tm">${u.keys}</p>` : ''}`;
+  const html = (big) => `<div class="tm top"><i>${live.i + 1}/${live.set.length} · ${lang === 'de' ? 'Plan: Minute' : 'plan: minute'} ${min.toLocaleString(lang)}–${(min + here).toLocaleString(lang)}${sound.onStage ? '' : ` · ${u.mute}`}</i><span data-clock></span></div><b>${titleOf(id)}</b><p class="nx">${nextLine}</p><ul>${sayOf(n, live.set).map((x) => `<li>${x}</li>`).join('')}</ul>${rows}${big ? `<p class="tm">${u.keys}</p>` : ''}`;
   $('notes').innerHTML = html(false); if (!pop || pop.closed) return; const b = pop.document.body, at = () => parseFloat(pop.getComputedStyle(b).fontSize); b.style.fontSize = ''; b.innerHTML = html(true);
   for (let i = 0, least = at() * 0.78; i < 3; i++) { const has = pop.innerHeight, wants = pop.document.documentElement.scrollHeight; if (wants <= has + 1) break; b.style.fontSize = `${Math.max(least, at() * Math.min(0.97, Math.sqrt(has / wants)))}px`; }          // a full page gets a smaller type rather than a cut end
 }
